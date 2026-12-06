@@ -7,13 +7,13 @@
 <meta name="description" content="Tom Nærland — ultrasound software engineer, mathematician, noise, visualization and realtime reprojection artist.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpolygon points='16,6 21,26 11,26' fill='%23eef0f3'/%3E%3C/svg%3E">
-<!-- The two fonts are the one weight the page uses, cut from the variable fonts (Archivo 700, Martian Mono 400,
-     width 100: drawn pixel for pixel as before) and subset to Latin, as WOFF2: 23 KB, was 807 KB of TTF. Preloaded,
-     so they are not queued behind the videos. -->
+<!-- The two fonts are the one weight the page uses, subset to Latin as WOFF2 (27 KB): the titles in Nimbus Sans Bold,
+     URW's Helvetica (AGPL with the font exception, fonts/NimbusSans-LICENSE.txt), the rest in Martian Mono 400, width 100,
+     cut from the variable font. Preloaded, so they are not queued behind the videos. -->
 <link rel="preload" href="fonts/MartianMono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NimbusSans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Archivo.woff2') format('woff2');}
+  @font-face{font-family:'Nimbus Sans';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/NimbusSans.woff2') format('woff2');}
   @font-face{font-family:'Martian Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/MartianMono.woff2') format('woff2');}
   html,body{margin:0;padding:0;background:#000;overflow:hidden;}
   *{box-sizing:border-box;}
@@ -57,7 +57,7 @@
      sections"); the name is the big title below */
   .wk-tag span{color:rgba(255,255,255,.85);}
   .wk-body{position:absolute;z-index:1;left:20px;right:20px;top:76vh;top:76svh;text-shadow:0 1px 14px rgba(0,0,0,.55);}   /* the same line on every screen */
-  .wk-name{margin:0 0 18px;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(30px,6.4vw,66px);line-height:.95;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#eef0f3;}   /* the indent balances the spacing after the last letter, as OBELISKEN's on the splash */
+  .wk-name{margin:0 0 18px;font-family:'Nimbus Sans',sans-serif;font-weight:700;font-size:clamp(30px,6.4vw,66px);line-height:.95;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#eef0f3;}   /* the indent balances the spacing after the last letter, as OBELISKEN's on the splash */
   .wk-desc{margin:0;max-width:600px;font-size:13px;line-height:1.75;letter-spacing:.02em;color:rgba(255,255,255,.88);}
   /* Each screen: its title, centred, and the full address it goes to under it; Obelisken has none for now (operator,
      10-26: "I want the full link to show under picker and illd as before, obelisken has no link, and i want the titles to
@@ -149,7 +149,7 @@
 </style>
 </head>
 <body>
-<div id="obx-wrap" style="position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;background:radial-gradient(125% 95% at 50% 34%, #1a1918 0%, #0d0c0c 44%, #050505 74%, #000 100%);font-family:'Archivo',sans-serif;overflow:hidden;">
+<div id="obx-wrap" style="position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;background:radial-gradient(125% 95% at 50% 34%, #1a1918 0%, #0d0c0c 44%, #050505 74%, #000 100%);font-family:'Nimbus Sans',sans-serif;overflow:hidden;">
 
   <div style="position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);background-size:200px 200px;"></div>
 
@@ -159,7 +159,7 @@
   <div id="obx-flare" style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;"></div>
 
   <div id="obx-wmbox" style="position:absolute;left:0;right:0;top:82%;display:flex;justify-content:center;pointer-events:none;transform:translateY(-50%);">
-    <h1 id="obx-wm" style="margin:0;font-weight:700;font-size:clamp(40px,7vw,98px);line-height:.92;color:#eef0f3;letter-spacing:.30em;text-indent:.30em;font-family:'Archivo',sans-serif;opacity:0;text-shadow:0 0 38px rgba(120,150,200,.18);">OBELISKEN</h1>
+    <h1 id="obx-wm" style="margin:0;font-weight:700;font-size:clamp(40px,7vw,98px);line-height:.92;color:#eef0f3;letter-spacing:.30em;text-indent:.30em;font-family:'Nimbus Sans',sans-serif;opacity:0;text-shadow:0 0 38px rgba(120,150,200,.18);">OBELISKEN</h1>
   </div>
 
   <div id="obx-work" style="position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;background:#000;overflow:hidden;">
@@ -635,7 +635,7 @@
       var baseCss=base[1]/DPR;
       EL.wm.style.fontSize=fontPx.toFixed(1)+'px';
       var maxW=(EL.wrap?EL.wrap.clientWidth:window.innerWidth)*0.8;
-      ctx.font="700 "+fontPx+"px 'Archivo', sans-serif";
+      ctx.font="700 "+fontPx+"px 'Nimbus Sans', sans-serif";
       var obxW=ctx.measureText('OBELISKEN').width + 0.30*fontPx*9;
       var finalPx = obxW>maxW ? fontPx*(maxW/obxW) : fontPx;
       if(finalPx!==fontPx) EL.wm.style.fontSize=finalPx.toFixed(1)+'px';
