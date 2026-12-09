@@ -61,6 +61,9 @@
   /* CV is the screen after the last work (operator, 12-09: "from the last in work it scrolls to cv"): the text low in
      the middle, as the CV page had it, and no dark over the image */
   .wk[data-work="cv"]::after{display:none;}
+  /* the last screen fills the LARGE viewport: scrolled to the end with a phone's toolbar gone, nothing of the screen before it
+     shows above (12-09: "when fully scrolled down, nothing shows above the babyface") */
+  .wk[data-work="cv"]{min-height:100vh;min-height:100lvh;}
   .wk-cv{position:absolute;z-index:1;left:20px;right:20px;bottom:18vh;bottom:18svh;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,.55);}
   .wk-cvhead{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);}
   .wk-cv p{margin:0;max-width:min(560px,80vw);font-size:clamp(14px,1.5vw,18px);line-height:1.5;color:#fff;}
@@ -242,10 +245,9 @@
     </div>
   </article>
 </section>
-<nav id="obx-nav" style="position:fixed;top:20px;left:20px;z-index:30;display:flex;flex-direction:column;gap:6px;font-family:var(--hn);color:#fff;mix-blend-mode:difference;opacity:1;transition:opacity .45s ease;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;">
+<nav id="obx-nav" style="position:fixed;top:20px;left:14px;z-index:30;display:flex;flex-direction:column;gap:6px;font-family:var(--hn);color:#fff;mix-blend-mode:difference;opacity:1;transition:opacity .45s ease;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;">
   <a id="obx-home" href="/" style="font-size:15px;font-weight:400;letter-spacing:.01em;text-transform:none;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Tom Nærland</a>
-  <span id="obx-navwork" style="cursor:default;font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0 4px;line-height:1;">Work</span>
-  <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,25px);margin-top:-6px;padding:0 0 6px;font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
+  <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,21px);margin-top:-12px;padding:0 0 6px;font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
   <a id="obx-navcv" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">CV</a>
 </nav>
 
@@ -255,7 +257,7 @@
   // ---- element handles ----
   var EL = {};
   ['wrap','nav','work','video','workcanvas','workbloom','worklist','cvimg','cvmail',
-   'home','navwork','navworks','navcv'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
+   'home','navworks','navcv'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
 
   var DPR=Math.min(window.devicePixelRatio||1, 2);
   var A = { faces:[], octx:null, oh:0 };
@@ -439,7 +441,7 @@
   }
 
   // ---- pages ----
-  var NAVLINKS=[['navcv','cv']];   // WORK is a label: its numbers are underlined instead (12-09: "No underline under work either, only the numbers and cv")
+  var NAVLINKS=[['navcv','cv']];   // the works are the numbers, underlined in workScroll
   function setNav(name){
     NAVLINKS.forEach(function(nl){ var el=EL[nl[0]]; if(!el) return;
       var on=(nl[1]===name);
@@ -480,7 +482,7 @@
   // Under WORK in the menu, a number per work, three to a row, the rows closer than the menu's (operator, 12-09: "WORK
   // newline 1  2  3, with links to the different pages and it will wrap after three, and be underlined when viewed", then
   // "New line 4, not as spaced as the others"): a number opens Work at that screen, the one on screen is underlined
-  // (workScroll). WORK itself is only their label ("Make work not clickable").
+  // (workScroll). WORK, their label at first, was dropped ("Maybe drop the "WORK" title too").
   var CVSCREEN=WORKS.filter(function(w){ return w.getAttribute('data-work')==='cv'; })[0];
   var NUMBERED=WORKS.filter(function(w){ return w!==CVSCREEN; });
   // to a screen: a glide within Work, straight there from another page
