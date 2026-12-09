@@ -1,4 +1,4 @@
-fonts/NimbusSans.woff2 is Nimbus Sans Bold from URW's base35 fonts, subset to Latin and converted to WOFF2.
+fonts/NimbusSans-Bold.woff2 and NimbusSans-Regular.woff2 are Nimbus Sans Bold and Regular from URW's base35 fonts, subset to Latin and converted to WOFF2.
 
 Copyright: 2015 URW Software; 2013, 2014 (URW)++ Design & Development
 Source:    https://github.com/ArtifexSoftware/urw-base35-fonts
