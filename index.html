@@ -57,6 +57,7 @@
   html.obx-scroll #obx-worklist{display:block;}
   .wk{position:relative;display:block;min-height:100vh;min-height:100svh;padding:0 20px;}
   .wk[data-work="cove"]{min-height:calc(100vh - var(--peek,56px));min-height:calc(100svh - var(--peek,56px));}
+  .wk[data-work="cove"]::after{display:none;}   /* The Cove as before: the video alone, no title, no dark (12-09) */
   .wk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:75%;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));}
   .wk-tag{position:relative;z-index:1;display:flex;justify-content:flex-end;gap:16px;align-items:baseline;height:var(--peek,56px);padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7);}
   /* the tag is just the number and the year (operator, 10-26: "i want 01 2026, 02 2026, 03 2019 to be the title or the
@@ -169,6 +170,9 @@
     <video class="obx-bgv" data-work="picker" preload="metadata" loop muted playsinline>
       <source src="bg/picker.mp4" type="video/mp4">
     </video>
+    <video class="obx-bgv" data-work="stargate" preload="metadata" loop muted playsinline>
+      <source src="bg/contact.mp4?v=2" type="video/mp4">
+    </video>
     <video class="obx-bgv" data-work="illd" preload="metadata" loop muted playsinline poster="img/work/illd-vigeland.jpg">
       <source src="bg/illd.mp4" type="video/mp4">
     </video>
@@ -194,17 +198,15 @@
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;pointer-events:none;font-family:var(--hn);color:#fff;mix-blend-mode:difference;padding-bottom:18vh;">
       <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);">CV</div>
       <p style="margin:0;max-width:min(560px,80vw);text-align:center;font-size:clamp(14px,1.5vw,18px);line-height:1.5;letter-spacing:0;color:#fff;">Ultrasound Software Engineer, Master of Mathematics, small-stage noise, visualization and realtime reprojection artist</p>
+      <a id="obx-cvmail" href="#" style="font-size:clamp(15px,1.6vw,19px);letter-spacing:.01em;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:rgba(255,255,255,.45);">&nbsp;</a>
     </div>
   </div>
 
 </div>
 
 <section id="obx-worklist">
-  <article class="wk" data-work="cove">
+  <article class="wk" data-work="cove" data-name="The Cove">
     <div class="wk-tag"><span>1</span><span>2026</span></div>
-    <div class="wk-body">
-      <h2 class="wk-name">The Cove</h2>
-    </div>
     <a class="wk-next" href="#" aria-label="Next work">&#8595;</a>
   </article>
   <article class="wk" data-work="obelisken">
@@ -233,8 +235,12 @@
     </div>
     <a class="wk-next" href="#" aria-label="Next work">&#8595;</a>
   </article>
+  <article class="wk" data-work="stargate" data-name="Stargate">
+    <div class="wk-tag"><span>4</span><span>2026</span></div>
+    <a class="wk-next" href="#" aria-label="Next work">&#8595;</a>
+  </article>
   <article class="wk" data-work="illd">
-    <div class="wk-tag"><span>4</span><span>2019</span></div>
+    <div class="wk-tag"><span>5</span><span>2019</span></div>
     <div class="wk-body">
       <h2 class="wk-name">Illd</h2>
       <a class="wk-link" href="https://vimeo.com/327783057" target="_blank" rel="noopener">vimeo.com/327783057</a>
@@ -243,8 +249,8 @@
 </section>
 <nav id="obx-nav" style="position:fixed;top:20px;left:20px;z-index:30;display:flex;flex-direction:column;gap:6px;font-family:var(--hn);color:#fff;mix-blend-mode:difference;opacity:1;transition:opacity .45s ease;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;">
   <a id="obx-home" href="/" style="font-size:15px;font-weight:400;letter-spacing:.01em;text-transform:none;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Tom Nærland</a>
-  <span id="obx-navwork" style="cursor:default;font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Work</span>
-  <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,30px);padding:6px 0;font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
+  <span id="obx-navwork" style="cursor:default;font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0 4px;line-height:1;">Work</span>
+  <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,30px);margin-top:-6px;padding:0 0 6px;font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
   <a id="obx-navcv" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">CV</a>
   <a id="obx-navcontact" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Contact</a>
 </nav>
@@ -254,7 +260,7 @@
 (function(){
   // ---- element handles ----
   var EL = {};
-  ['wrap','nav','work','video','workcanvas','workbloom','worklist','contact','video2','cvimg','mail','cv',
+  ['wrap','nav','work','video','workcanvas','workbloom','worklist','contact','video2','cvimg','mail','cvmail','cv',
    'home','navwork','navworks','navcv','navcontact'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
 
   var DPR=Math.min(window.devicePixelRatio||1, 2);
@@ -457,13 +463,14 @@
     Object.keys(pages).forEach(function(k){ var el=pages[k]; if(!el) return; var on=(k===name);
       el.style.opacity=on?'1':'0'; el.style.pointerEvents=on?'auto':'none'; });
     if(EL.mail) EL.mail.style.pointerEvents=(name==='contact')?'auto':'none';
+    if(EL.cvmail) EL.cvmail.style.pointerEvents=(name==='cv')?'auto':'none';   // the address on CV too (12-09)
     [[EL.video2,'contact']].forEach(function(pv){ var v=pv[0]; if(!v) return;
       if(name===pv[1]){ v.play().catch(function(){}); } else if(!v.paused){ v.pause(); } });
     S.bg=undefined; workScroll(); rigScroll();   // force: pick (or rest) the work backgrounds for this page
-    if(name==='contact' && !S.mailSet && EL.mail){
+    if((name==='contact' || name==='cv') && !S.mailSet){
       var u=['tom','naerland'].join('.'); var d=['gmail','com'].join('.');
       var addr=u+String.fromCharCode(64)+d;
-      EL.mail.textContent=addr; EL.mail.href='mai'+'lto:'+addr; S.mailSet=true;
+      [EL.mail, EL.cvmail].forEach(function(m){ if(m){ m.textContent=addr; m.href='mai'+'lto:'+addr; } }); S.mailSet=true;
     }
   }
 
@@ -487,7 +494,7 @@
   // (workScroll). WORK itself is only their label ("Make work not clickable").
   var NAVWORKS=WORKS.map(function(w,i){
     var a=document.createElement('a'); a.href='#'; a.textContent=String(i+1);
-    a.setAttribute('aria-label', w.querySelector('.wk-name').textContent);
+    var t=w.querySelector('.wk-name'); a.setAttribute('aria-label', t ? t.textContent : w.getAttribute('data-name'));   // The Cove and Stargate have no title
     a.style.cssText='width:fit-content;padding:4px 0;color:currentColor;text-decoration:none;text-underline-offset:.24em;text-decoration-thickness:1px;';
     a.addEventListener('click', function(e){ e.preventDefault(); if(S.page!=='work') goWork(); glide(w); });
     if(EL.navworks) EL.navworks.appendChild(a);
