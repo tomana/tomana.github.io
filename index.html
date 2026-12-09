@@ -29,22 +29,21 @@
      the small viewport. Fixed, the videos escape the wrap's clip but still fade with their page. */
   .obx-bgv{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease;}
   .obx-bgv.on{opacity:1;}
-  .obx-bgv[data-work="hero"]{object-position:35% 50%;}   /* the lagoon's light sits left of centre (x .32-.47): an upright phone keeps it */
-  /* Work: one screen per work. The obelisk is the first screen; each work after it is a screen of its
-     own, and the background crossfades to its video as it comes up past the middle of the screen. The
-     PAGE scrolls (html.obx-scroll, Work only): an inner scroller looks unscrolled to a phone app's
-     pull-to-refresh, which then reloads on every pull down. The next work's label peeks above the bottom
-     of the first screen (--peek), so it shows there is more below. */
+  .obx-bgv[data-work="cove"]{object-position:35% 50%;}   /* the lagoon's light sits left of centre (x .32-.47): an upright phone keeps it */
+  /* Work: one screen per work, numbered as in the menu, and the background crossfades to each work's video as its
+     screen comes up past the middle of the screen. The PAGE scrolls (html.obx-scroll, Work only): an inner scroller
+     looks unscrolled to a phone app's pull-to-refresh, which then reloads on every pull down. The first screen is a
+     peek short, so the next work's label shows at its foot: there is more below. */
   @keyframes obx-bob{ 0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,5px);} }
   html.obx-scroll{overflow-x:hidden;overflow-y:auto;}
   html.obx-scroll body{overflow:visible;}
-  /* The first screen is The Lagoon's video alone (bg/lagoon.mp4: one wave building from calm and back, 10.75 s, from the
+  /* 1 is The Cove (operator, 12-09: "have like 1 2 3 4, where 1 is the cove, and 2 is obelisken etc"), on bg/lagoon.mp4
+     (one wave building from calm and back, 10.75 s, from the
      operator's phone recording 20261209_183323 at 0:36.5, picked from five on 12-09: "V4 36.5 seems right"; the blues
      and cyans 60 % less saturated, as the phone makes projector light "too blue compared to reality"); the
      obelisk video plays only behind the tower, on the Obelisken screen (operator, 12-09: "i want this video to show
      instead of the chroma stuff, before the obelisken work page is shown, so its the main page of the work page, and
-     the video of me is shown only behind the obelisk"). The rig drawing comes up with the Obelisken screen in the list
-     (10-26). The arrow belongs to the first screen. */
+     the video of me is shown only behind the obelisk"). The rig drawing comes up with the Obelisken screen (10-26). */
 
   /* The tower and its dark bloom move with the Obelisken screen (operator, 10-26: "make the obelisken scroll with the
      page, but the dark bloom and the negative is great"): they stay fixed, in the wrap, so the difference blend still
@@ -54,14 +53,14 @@
   /* Fixed, like the videos, so the wrap (100svh) doesn't clip them, and drawn a quarter of a screen taller than it: when
      a phone's toolbar slides away the strip it leaves already has the tower and its bloom in it (12-09, Firefox: "there
      is this discontinuity since the viewport changes at the same time, can you render the bottom part outside the view"). */
-  #obx-work.away #obx-workmore{pointer-events:none;}
-  #obx-worklist{display:none;position:relative;z-index:1;margin-top:calc(100vh - var(--peek,56px));margin-top:calc(100svh - var(--peek,56px));font-family:var(--hn);color:#fff;-webkit-font-smoothing:antialiased;}
+  #obx-worklist{display:none;position:relative;z-index:1;font-family:var(--hn);color:#fff;-webkit-font-smoothing:antialiased;}
   html.obx-scroll #obx-worklist{display:block;}
   .wk{position:relative;display:block;min-height:100vh;min-height:100svh;padding:0 20px;}
+  .wk[data-work="cove"]{min-height:calc(100vh - var(--peek,56px));min-height:calc(100svh - var(--peek,56px));}
   .wk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:75%;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));}
   .wk-tag{position:relative;z-index:1;display:flex;justify-content:flex-end;gap:16px;align-items:baseline;height:var(--peek,56px);padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7);}
   /* the tag is just the number and the year (operator, 10-26: "i want 01 2026, 02 2026, 03 2019 to be the title or the
-     sections"); the name is the big title below */
+     sections"); the name is the big title below. Plain 1 2 3 4 since 12-09, as in the menu: "Dont do 01 02 in the other titles, just use 1 2 3 4". */
   .wk-tag span{color:rgba(255,255,255,.85);}
   .wk-body{position:absolute;z-index:1;left:20px;right:20px;top:76vh;top:76svh;text-shadow:0 1px 14px rgba(0,0,0,.55);}   /* the same line on every screen */
   .wk-name{margin:0 0 18px;font-family:var(--hn);font-weight:700;font-size:clamp(30px,6.4vw,66px);line-height:.95;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#eef0f3;}   /* the indent balances the spacing after the last letter */
@@ -161,7 +160,7 @@
   <div id="obx-work" style="position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;background:#000;overflow:hidden;">
     <!-- one background per work, crossfaded by scroll. ?v= changes with each new cut, so a phone that cached the last
          one fetches it again. -->
-    <video id="obx-video" class="obx-bgv on" data-work="hero" preload="auto" loop muted playsinline>
+    <video id="obx-video" class="obx-bgv on" data-work="cove" preload="auto" loop muted playsinline>
       <source src="bg/lagoon.mp4?v=3" type="video/mp4">
     </video>
     <video class="obx-bgv" data-work="obelisken" preload="auto" loop muted playsinline>
@@ -175,7 +174,6 @@
     </video>
     <canvas id="obx-workbloom" style="position:fixed;top:0;left:0;width:100%;display:block;pointer-events:none;"></canvas>
     <canvas id="obx-workcanvas" style="position:fixed;top:0;left:0;width:100%;display:block;mix-blend-mode:difference;pointer-events:none;"></canvas>
-    <a id="obx-workmore" href="#obx-worklist" aria-label="More work" style="position:absolute;left:50%;bottom:calc(var(--peek,64px) + 4px);transform:translate(-50%,0);padding:8px 16px;color:#fff;mix-blend-mode:difference;text-decoration:none;font-family:var(--hn);font-size:16px;line-height:1;animation:obx-bob 2.4s ease-in-out infinite;">&#8595;</a>
   </div>
 
   <div id="obx-contact" style="position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;background:#000;overflow:hidden;">
@@ -202,15 +200,22 @@
 </div>
 
 <section id="obx-worklist">
+  <article class="wk" data-work="cove">
+    <div class="wk-tag"><span>1</span><span>2026</span></div>
+    <div class="wk-body">
+      <h2 class="wk-name">The Cove</h2>
+    </div>
+    <a class="wk-next" href="#" aria-label="Next work">&#8595;</a>
+  </article>
   <article class="wk" data-work="obelisken">
-    <div class="wk-tag"><span>01</span><span>2026</span></div>
+    <div class="wk-tag"><span>2</span><span>2026</span></div>
     <div class="wk-body">
       <h2 class="wk-name">Obelisken</h2>
     </div>
     <a class="wk-next" href="#" aria-label="Next work">&#8595;</a>
   </article>
   <article class="wk" data-work="picker">
-    <div class="wk-tag"><span>02</span><span>2026</span></div>
+    <div class="wk-tag"><span>3</span><span>2026</span></div>
     <div class="pk" aria-hidden="true">
       <div class="pk-win">
         <div class="pk-use"><div class="pk-ubox"></div><div class="pk-ubox"></div><div class="pk-ubox"></div><div class="pk-gear"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 13.4V10M3.8 7.6V2.6M2.5 10h2.6M8 2.6V6M8 8.4v5M6.7 6h2.6M12.2 2.6v6M12.2 11v2.4M10.9 11h2.6"/></svg></div></div>
@@ -229,7 +234,7 @@
     <a class="wk-next" href="#" aria-label="Next work">&#8595;</a>
   </article>
   <article class="wk" data-work="illd">
-    <div class="wk-tag"><span>03</span><span>2019</span></div>
+    <div class="wk-tag"><span>4</span><span>2019</span></div>
     <div class="wk-body">
       <h2 class="wk-name">Illd</h2>
       <a class="wk-link" href="https://vimeo.com/327783057" target="_blank" rel="noopener">vimeo.com/327783057</a>
@@ -238,8 +243,8 @@
 </section>
 <nav id="obx-nav" style="position:fixed;top:20px;left:20px;z-index:30;display:flex;flex-direction:column;gap:6px;font-family:var(--hn);color:#fff;mix-blend-mode:difference;opacity:1;transition:opacity .45s ease;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;">
   <a id="obx-home" href="/" style="font-size:15px;font-weight:400;letter-spacing:.01em;text-transform:none;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Tom Nærland</a>
-  <a id="obx-navwork" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Work</a>
-  <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,30px);font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
+  <span id="obx-navwork" style="cursor:default;font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Work</span>
+  <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,30px);padding:6px 0;font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
   <a id="obx-navcv" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">CV</a>
   <a id="obx-navcontact" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Contact</a>
 </nav>
@@ -249,7 +254,7 @@
 (function(){
   // ---- element handles ----
   var EL = {};
-  ['wrap','nav','work','video','workcanvas','workbloom','workmore','worklist','contact','video2','cvimg','mail','cv',
+  ['wrap','nav','work','video','workcanvas','workbloom','worklist','contact','video2','cvimg','mail','cv',
    'home','navwork','navworks','navcv','navcontact'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
 
   var DPR=Math.min(window.devicePixelRatio||1, 2);
@@ -468,23 +473,22 @@
   function goCV(e){ if(e) e.preventDefault(); setPage('cv'); setUrl('/cv'); }
   function goContact(e){ if(e) e.preventDefault(); setPage('contact'); setUrl('/contact'); }
   EL.home.addEventListener('click', goWork);
-  EL.navwork.addEventListener('click', goWork);
   EL.navcv.addEventListener('click', goCV);
   EL.navcontact.addEventListener('click', goContact);
 
-  // ---- Work scrolls: the obelisk is the first screen, then one screen per work ----
-  // The background is the work whose screen has come up past the middle of the viewport ('hero', the
-  // lagoon, above the first); it crossfades, only that video plays, and the obelisk's rig, caption and link fade
-  // out while another work is up. The next work's label peeks above the bottom of the first screen.
+  // ---- Work scrolls: one screen per work ----
+  // The background is the work whose screen has come up past the middle of the viewport; it crossfades and only
+  // that video plays. The next work's label peeks above the bottom of the first screen.
   var BGV=[].slice.call(document.querySelectorAll('#obx-work .obx-bgv'));
   var WORKS=[].slice.call(document.querySelectorAll('#obx-worklist .wk'));
-  // Under WORK in the menu, a number per work, three to a row (operator, 12-09: "WORK newline 1  2  3, with links to the
-  // different pages and it will wrap after three, and be underlined when viewed"): a number opens Work at that screen,
-  // and the one on screen is underlined (workScroll).
+  // Under WORK in the menu, a number per work, three to a row, the rows closer than the menu's (operator, 12-09: "WORK
+  // newline 1  2  3, with links to the different pages and it will wrap after three, and be underlined when viewed", then
+  // "New line 4, not as spaced as the others"): a number opens Work at that screen, the one on screen is underlined
+  // (workScroll). WORK itself is only their label ("Make work not clickable").
   var NAVWORKS=WORKS.map(function(w,i){
     var a=document.createElement('a'); a.href='#'; a.textContent=String(i+1);
     a.setAttribute('aria-label', w.querySelector('.wk-name').textContent);
-    a.style.cssText='width:fit-content;padding:10px 0;color:currentColor;text-decoration:none;text-underline-offset:.24em;text-decoration-thickness:1px;';
+    a.style.cssText='width:fit-content;padding:4px 0;color:currentColor;text-decoration:none;text-underline-offset:.24em;text-decoration-thickness:1px;';
     a.addEventListener('click', function(e){ e.preventDefault(); if(S.page!=='work') goWork(); glide(w); });
     if(EL.navworks) EL.navworks.appendChild(a);
     return a;
@@ -493,7 +497,7 @@
     S.peek=56; document.documentElement.style.setProperty('--peek', S.peek+'px');
   }
   function activeWork(){
-    var mid=window.innerHeight*0.5, cur='hero';
+    var mid=window.innerHeight*0.5, cur=WORKS[0] && WORKS[0].getAttribute('data-work');
     WORKS.forEach(function(w){ if(w.getBoundingClientRect().top<=mid) cur=w.getAttribute('data-work'); });
     return cur;
   }
@@ -515,7 +519,6 @@
       }
       else if(!v.paused){ setTimeout(function(){ if(!v.classList.contains('on') || S.page!=='work') v.pause(); }, 950); }
     });
-    if(EL.work) EL.work.classList.toggle('away', !!name && name!=='hero');
   }
   window.addEventListener('scroll', workScroll, {passive:true});
   // the tower is drawn for the Obelisken screen standing at the top of the viewport; shift it (and the bloom) by
@@ -523,9 +526,6 @@
   var OBX=WORKS.filter(function(w){ return w.getAttribute('data-work')==='obelisken'; })[0], BLOOM=document.getElementById('obx-workbloom');
   function rigScroll(){
     if(!OBX || S.page!=='work') return;
-    // the first screen's arrow fades as soon as the page moves: gone after 80 px (operator, 10-26: "The first arrow
-    // should fade faster")
-    if(EL.workmore) EL.workmore.style.opacity=String(Math.max(0, 1-(window.scrollY||0)/80));
     var t='translate3d(0,'+Math.round(OBX.getBoundingClientRect().top)+'px,0)';
     if(EL.workcanvas) EL.workcanvas.style.transform=t;
     if(BLOOM) BLOOM.style.transform=t;
@@ -538,7 +538,6 @@
     var y0=window.scrollY||0, d=el.getBoundingClientRect().top, t0=performance.now(), T=340;
     (function step(t){ var u=Math.min(1,(t-t0)/T); window.scrollTo(0, y0+d*(1-Math.pow(1-u,3))); if(u<1) requestAnimationFrame(step); })(t0);
   }
-  if(EL.workmore) EL.workmore.addEventListener('click', function(e){ e.preventDefault(); if(WORKS[0]) glide(WORKS[0]); });
   [].forEach.call(document.querySelectorAll('#obx-worklist .wk-next'), function(a){
     a.addEventListener('click', function(e){ e.preventDefault();
       var i=WORKS.indexOf(a.parentNode); if(WORKS[i+1]) glide(WORKS[i+1]); });
