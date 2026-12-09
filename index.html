@@ -35,7 +35,7 @@
      the small viewport. Fixed, the videos escape the wrap's clip but still fade with their page. */
   .obx-bgv{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease;}
   .obx-bgv.on{opacity:1;}
-  .obx-bgv[data-work="hero"]{object-position:19% 50%;}   /* the lagoon's light sits left of centre (x .16-.40): an upright phone keeps it */
+  .obx-bgv[data-work="hero"]{object-position:35% 50%;}   /* the lagoon's light sits left of centre (x .32-.47): an upright phone keeps it */
   /* Work: one screen per work. The obelisk is the first screen; each work after it is a screen of its
      own, and the background crossfades to its video as it comes up past the middle of the screen. The
      PAGE scrolls (html.obx-scroll, Work only): an inner scroller looks unscrolled to a phone app's
@@ -44,7 +44,9 @@
   @keyframes obx-bob{ 0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,5px);} }
   html.obx-scroll{overflow-x:hidden;overflow-y:auto;}
   html.obx-scroll body{overflow:visible;}
-  /* The first screen is The Lagoon's video alone (bg/lagoon.mp4, from the operator's phone recording of 12-09); the
+  /* The first screen is The Lagoon's video alone (bg/lagoon.mp4: one wave building from calm and back, 10.75 s, from the
+     operator's phone recording 20261209_183323 at 0:36.5, picked from five on 12-09: "V4 36.5 seems right"; the blues
+     and cyans 60 % less saturated, as the phone makes projector light "too blue compared to reality"); the
      obelisk video plays only behind the tower, on the Obelisken screen (operator, 12-09: "i want this video to show
      instead of the chroma stuff, before the obelisken work page is shown, so its the main page of the work page, and
      the video of me is shown only behind the obelisk"). The rig drawing comes up with the Obelisken screen in the list
@@ -55,18 +57,21 @@
      reads the video under them (inside the scrolling list it would see only the list), and the script shifts them by
      the screen's offset as the page scrolls (rigScroll). */
   #obx-workcanvas,#obx-workbloom{will-change:transform;}
+  /* Fixed, like the videos, so the wrap (100svh) doesn't clip them, and drawn a quarter of a screen taller than it: when
+     a phone's toolbar slides away the strip it leaves already has the tower and its bloom in it (12-09, Firefox: "there
+     is this discontinuity since the viewport changes at the same time, can you render the bottom part outside the view"). */
   #obx-work.away #obx-workmore{pointer-events:none;}
   #obx-worklist{display:none;position:relative;z-index:1;margin-top:calc(100vh - var(--peek,56px));margin-top:calc(100svh - var(--peek,56px));font-family:var(--hn);color:#fff;-webkit-font-smoothing:antialiased;}
   html.obx-scroll #obx-worklist{display:block;}
   .wk{position:relative;display:block;min-height:100vh;min-height:100svh;padding:0 20px;}
   .wk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:75%;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));}
-  .wk-tag{position:relative;z-index:1;display:flex;justify-content:flex-end;gap:16px;align-items:baseline;height:var(--peek,56px);padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7);}
+  .wk-tag{position:relative;z-index:1;display:flex;justify-content:flex-end;gap:16px;align-items:baseline;height:var(--peek,56px);padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7);}
   /* the tag is just the number and the year (operator, 10-26: "i want 01 2026, 02 2026, 03 2019 to be the title or the
      sections"); the name is the big title below */
   .wk-tag span{color:rgba(255,255,255,.85);}
   .wk-body{position:absolute;z-index:1;left:20px;right:20px;top:76vh;top:76svh;text-shadow:0 1px 14px rgba(0,0,0,.55);}   /* the same line on every screen */
   .wk-name{margin:0 0 18px;font-family:var(--hn);font-weight:700;font-size:clamp(30px,6.4vw,66px);line-height:.95;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#eef0f3;}   /* the indent balances the spacing after the last letter, as OBELISKEN's on the splash */
-  .wk-desc{margin:0;max-width:600px;font-size:13px;line-height:1.75;letter-spacing:.02em;color:rgba(255,255,255,.88);}
+  .wk-desc{margin:0;max-width:600px;font-size:14px;line-height:1.55;letter-spacing:0;color:rgba(255,255,255,.88);}
   /* Each screen: its title, centred, and the full address it goes to under it; Obelisken has none for now (operator,
      10-26: "I want the full link to show under picker and illd as before, obelisken has no link, and i want the titles to
      be centered"). External sites only, no pages of our own. Picker has a second one, its walkthrough on the frozen demo
@@ -78,8 +83,8 @@
   /* ↓ at the foot of each screen but the last, straight on to the next; with every screen one screen tall they sit in
      the same place (operator, 10-26: "with the new better spacing the arrows in the sections make sense") */
   .wk-next{position:absolute;z-index:1;left:50%;bottom:1vh;bottom:1svh;transform:translate(-50%,0);padding:8px 16px;color:#fff;text-decoration:none;font-size:16px;line-height:1;mix-blend-mode:difference;animation:obx-bob 2.4s ease-in-out infinite;}
-  .wk-pre{display:inline-block;margin-top:6px;font-size:13px;letter-spacing:.04em;color:rgba(255,255,255,.7);}   /* 10-30: "Say Example: before that link", then "newline after example" */
-  .wk-link{display:inline-block;margin-top:2px;font-size:13px;letter-spacing:.04em;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px;}
+  .wk-pre{display:inline-block;margin-top:6px;font-size:13px;letter-spacing:.01em;color:rgba(255,255,255,.7);}   /* 10-30: "Say Example: before that link", then "newline after example" */
+  .wk-link{display:inline-block;margin-top:3px;font-size:14px;letter-spacing:.01em;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:rgba(255,255,255,.55);}   /* Helvetica: an underline, not a border under the line box (12-09: "the underline under the links is a bit unnatural now") */
   
   @media (min-width:900px){ .wk{padding:0 40px;} .wk-body{left:40px;right:40px;top:74vh;top:74svh;} }
   /* The picker screen's drawing, as the obelisk screen has its rig: a small live picker, made up (no real
@@ -174,7 +179,7 @@
     <!-- one background per work, crossfaded by scroll. ?v= changes with each new cut, so a phone that cached the last
          one fetches it again. -->
     <video id="obx-video" class="obx-bgv on" data-work="hero" preload="auto" loop muted playsinline>
-      <source src="bg/lagoon.mp4?v=1" type="video/mp4">
+      <source src="bg/lagoon.mp4?v=3" type="video/mp4">
     </video>
     <video class="obx-bgv" data-work="obelisken" preload="auto" loop muted playsinline>
       <source src="obelisken.mp4?v=4" type="video/mp4">
@@ -185,8 +190,8 @@
     <video class="obx-bgv" data-work="illd" preload="metadata" loop muted playsinline poster="img/work/illd-vigeland.jpg">
       <source src="bg/illd.mp4" type="video/mp4">
     </video>
-    <canvas id="obx-workbloom" style="position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;"></canvas>
-    <canvas id="obx-workcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:difference;pointer-events:none;"></canvas>
+    <canvas id="obx-workbloom" style="position:fixed;top:0;left:0;width:100%;display:block;pointer-events:none;"></canvas>
+    <canvas id="obx-workcanvas" style="position:fixed;top:0;left:0;width:100%;display:block;mix-blend-mode:difference;pointer-events:none;"></canvas>
     <a id="obx-workmore" href="#obx-worklist" aria-label="More work" style="position:absolute;left:50%;bottom:calc(var(--peek,64px) + 4px);transform:translate(-50%,0);padding:8px 16px;color:#fff;mix-blend-mode:difference;text-decoration:none;font-family:var(--hn);font-size:16px;line-height:1;animation:obx-bob 2.4s ease-in-out infinite;">&#8595;</a>
   </div>
 
@@ -195,8 +200,8 @@
       <source src="bg/contact.mp4?v=2" type="video/mp4">
     </video>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;pointer-events:none;font-family:var(--hn);color:#fff;mix-blend-mode:difference;padding-bottom:18vh;">
-      <div style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55);">Contact</div>
-      <a id="obx-mail" href="#" style="font-size:clamp(18px,2.4vw,30px);letter-spacing:.04em;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;">&nbsp;</a>
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);">Contact</div>
+      <a id="obx-mail" href="#" style="font-size:clamp(18px,2.4vw,30px);letter-spacing:.01em;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:rgba(255,255,255,.45);">&nbsp;</a>
     </div>
   </div>
 
@@ -206,8 +211,8 @@
          image again". -->
     <div id="obx-cvimg" style="position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;background:#000 center/cover no-repeat url(cv-bg.png);transform:scale(1.1);will-change:transform;"></div>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;pointer-events:none;font-family:var(--hn);color:#fff;mix-blend-mode:difference;padding-bottom:18vh;">
-      <div style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55);">CV</div>
-      <p style="margin:0;max-width:min(560px,80vw);text-align:center;font-size:clamp(13px,1.5vw,17px);line-height:1.7;letter-spacing:.02em;color:#fff;">Ultrasound Software Engineer, Master of Mathematics, small-stage noise, visualization and realtime reprojection artist</p>
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);">CV</div>
+      <p style="margin:0;max-width:min(560px,80vw);text-align:center;font-size:clamp(14px,1.5vw,18px);line-height:1.5;letter-spacing:0;color:#fff;">Ultrasound Software Engineer, Master of Mathematics, small-stage noise, visualization and realtime reprojection artist</p>
     </div>
   </div>
 
@@ -249,10 +254,10 @@
   </article>
 </section>
 <nav id="obx-nav" style="position:fixed;top:20px;left:20px;z-index:30;display:flex;flex-direction:column;gap:6px;font-family:var(--hn);color:#fff;mix-blend-mode:difference;opacity:1;transition:opacity .45s ease;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;">
-  <a id="obx-home" href="/" style="font-size:14px;font-weight:400;letter-spacing:.10em;text-transform:none;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Tom Nærland</a>
-  <a id="obx-navwork" href="#" style="font-size:14px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Work</a>
-  <a id="obx-navcv" href="#" style="font-size:14px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">CV</a>
-  <a id="obx-navcontact" href="#" style="font-size:14px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Contact</a>
+  <a id="obx-home" href="/" style="font-size:15px;font-weight:400;letter-spacing:.01em;text-transform:none;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Tom Nærland</a>
+  <a id="obx-navwork" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Work</a>
+  <a id="obx-navcv" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">CV</a>
+  <a id="obx-navcontact" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Contact</a>
 </nav>
 
 <script>
@@ -495,7 +500,7 @@
              ambient:0.36, key:0.42, rim:0.25, edge:0.38, converge:0.25 };
   function renderOverlay(){
     var cv=EL.workcanvas, ctx=A.octx; if(!cv||!ctx) return;
-    var W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H);
+    var W=cv.width,H=A.oh||cv.height; ctx.clearRect(0,0,W,cv.height);   // placed in the screen's height, drawn on past it
     // The tower alone, in the middle of the Obelisken screen, half the screen tall, over a dark bloom
     // (#obx-workbloom); no cones, no words (operator, 10-26: "Put the obelisken graphic in the center, with a dark
     // bloom behind it, no words").
@@ -530,7 +535,7 @@
     // that the dark bloom is not under the negative figure itself"). The frame's gaps keep the dark.
     var bc=EL.workbloom, bx=bc && bc.getContext('2d');
     if(bx){
-      bx.clearRect(0,0,W,H);
+      bx.clearRect(0,0,W,bc.height);
       var rx=H*(short ? 0.26 : 0.34), ry=H*(short ? 0.34 : 0.44);
       bx.save(); bx.translate(rigX,rigY); bx.scale(rx/ry,1);
       var bg=bx.createRadialGradient(0,0,0,0,0,ry);
@@ -710,9 +715,11 @@
   function resize(){
     var cv=EL.workcanvas, w=EL.wrap; if(!cv||!w) return;
     var W=w.clientWidth||window.innerWidth, H=w.clientHeight||window.innerHeight;
-    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
-    if(EL.canvas){ EL.canvas.width=cv.width; EL.canvas.height=cv.height; A._blank=false; }
-    if(EL.workbloom){ EL.workbloom.width=cv.width; EL.workbloom.height=cv.height; }
+    var oh=Math.round(H*1.25);   // the work overlay runs a quarter screen past the bottom (see #obx-workcanvas)
+    A.oh=Math.round(H*DPR);
+    if(EL.canvas){ EL.canvas.width=Math.round(W*DPR); EL.canvas.height=A.oh; A._blank=false; }
+    cv.width=Math.round(W*DPR); cv.height=Math.round(oh*DPR); cv.style.height=oh+'px';
+    if(EL.workbloom){ EL.workbloom.width=cv.width; EL.workbloom.height=cv.height; EL.workbloom.style.height=oh+'px'; }
     if(S.page==='work'){ workPeek(); renderOverlay(); }   // sizing the canvas clears it
   }
 
@@ -722,7 +729,7 @@
     NAVLINKS.forEach(function(nl){ var el=EL[nl[0]]; if(!el) return;
       var on=(nl[1]===name);
       el.style.textDecoration = on ? 'underline' : 'none';
-      el.style.textUnderlineOffset = '5px';
+      el.style.textUnderlineOffset = '.24em';
       el.style.textDecorationThickness = '1px';
     });
   }
