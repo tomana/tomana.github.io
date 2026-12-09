@@ -30,6 +30,7 @@
      the small viewport. Fixed, the videos escape the wrap's clip but still fade with their page. */
   .obx-bgv{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease;}
   .obx-bgv.on{opacity:1;}
+  .obx-bgv[data-work="hero"]{object-position:19% 50%;}   /* the lagoon's light sits left of centre (x .16-.40): an upright phone keeps it */
   /* Work: one screen per work. The obelisk is the first screen; each work after it is a screen of its
      own, and the background crossfades to its video as it comes up past the middle of the screen. The
      PAGE scrolls (html.obx-scroll, Work only): an inner scroller looks unscrolled to a phone app's
@@ -38,9 +39,11 @@
   @keyframes obx-bob{ 0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,5px);} }
   html.obx-scroll{overflow-x:hidden;overflow-y:auto;}
   html.obx-scroll body{overflow:visible;}
-  /* The first screen is the obelisk video alone; the rig drawing comes up with the Obelisken screen in the list
-     (operator, 10-26: "Have the ovelisken graphic on a card in the scrollable work section, just keep the video on the
-     main work page"). The arrow belongs to the first screen. */
+  /* The first screen is The Lagoon's video alone (bg/lagoon.mp4, from the operator's phone recording of 12-09); the
+     obelisk video plays only behind the tower, on the Obelisken screen (operator, 12-09: "i want this video to show
+     instead of the chroma stuff, before the obelisken work page is shown, so its the main page of the work page, and
+     the video of me is shown only behind the obelisk"). The rig drawing comes up with the Obelisken screen in the list
+     (10-26). The arrow belongs to the first screen. */
 
   /* The tower and its dark bloom move with the Obelisken screen (operator, 10-26: "make the obelisken scroll with the
      page, but the dark bloom and the negative is great"): they stay fixed, in the wrap, so the difference blend still
@@ -165,7 +168,10 @@
   <div id="obx-work" style="position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;background:#000;overflow:hidden;">
     <!-- one background per work, crossfaded by scroll. ?v= changes with each new cut, so a phone that cached the last
          one fetches it again. -->
-    <video id="obx-video" class="obx-bgv on" data-work="obelisken" preload="auto" loop muted playsinline>
+    <video id="obx-video" class="obx-bgv on" data-work="hero" preload="auto" loop muted playsinline>
+      <source src="bg/lagoon.mp4?v=1" type="video/mp4">
+    </video>
+    <video class="obx-bgv" data-work="obelisken" preload="auto" loop muted playsinline>
       <source src="obelisken.mp4?v=4" type="video/mp4">
     </video>
     <video class="obx-bgv" data-work="picker" preload="metadata" loop muted playsinline>
@@ -756,8 +762,8 @@
   EL.navcontact.addEventListener('click', goContact);
 
   // ---- Work scrolls: the obelisk is the first screen, then one screen per work ----
-  // The background is the work whose screen has come up past the middle of the viewport (the obelisk
-  // above the first); it crossfades, only that video plays, and the obelisk's rig, caption and link fade
+  // The background is the work whose screen has come up past the middle of the viewport ('hero', the
+  // lagoon, above the first); it crossfades, only that video plays, and the obelisk's rig, caption and link fade
   // out while another work is up. The next work's label peeks above the bottom of the first screen.
   var BGV=[].slice.call(document.querySelectorAll('#obx-work .obx-bgv'));
   var WORKS=[].slice.call(document.querySelectorAll('#obx-worklist .wk'));
@@ -773,10 +779,9 @@
     var name = S.page==='work' ? activeWork() : null;
     if(name===S.bg) return;
     S.bg=name;
-    var video = name==='hero' ? 'obelisken' : name;   // the first screen is the obelisk's video
     BGV.forEach(function(v){
-      var on=(v.getAttribute('data-work')===video);
-      v.classList.toggle('on', on || (!name && v===EL.video));   // off Work, the obelisk waits underneath
+      var on=(v.getAttribute('data-work')===name);
+      v.classList.toggle('on', on || (!name && v===EL.video));   // off Work, the first screen's video waits underneath
       if(on){
         // a work's video may start further in (data-start), past a dark opening; the first time only
         var st=parseFloat(v.getAttribute('data-start'));
