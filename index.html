@@ -32,9 +32,9 @@
   .obx-bgv[data-work="cove"]{object-position:35% 50%;}   /* the lagoon's light sits left of centre (x .32-.47): an upright phone keeps it */
   /* Work: one screen per work, numbered as in the menu, and the background crossfades to each work's video as its
      screen comes up past the middle of the screen. The PAGE scrolls (html.obx-scroll, Work only): an inner scroller
-     looks unscrolled to a phone app's pull-to-refresh, which then reloads on every pull down. The first screen is a
-     peek short, so the next work's label shows at its foot: there is more below. */
-  @keyframes obx-bob{ 0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,5px);} }
+     looks unscrolled to a phone app's pull-to-refresh, which then reloads on every pull down. Every screen is the LARGE
+     viewport tall, so with a phone's toolbar gone nothing of the next one shows at its foot, only the arrow (12-09:
+     "make it so that only the arrow downward arrow shows: not the 02, and make that consistent"). */
   html.obx-scroll{overflow-x:hidden;overflow-y:auto;}
   html.obx-scroll body{overflow:visible;}
   /* 1 is The Cove (operator, 12-09: "have like 1 2 3 4, where 1 is the cove, and 2 is obelisken etc"), on bg/lagoon.mp4
@@ -58,15 +58,11 @@
      blend reads the backgrounds under it, not only the list. */
   #obx-worklist{display:none;position:relative;font-family:var(--hn);color:#fff;-webkit-font-smoothing:antialiased;}
   html.obx-scroll #obx-worklist{display:block;}
-  .wk{position:relative;display:block;min-height:100vh;min-height:100svh;padding:0 20px;}
-  .wk[data-work="cove"]{min-height:calc(100vh - var(--peek,56px));min-height:calc(100svh - var(--peek,56px));}
+  .wk{position:relative;display:block;min-height:100vh;min-height:100lvh;padding:0 20px;}
   .wk[data-work="cove"]::after,.wk[data-work="stargate"]::after{display:none;}   /* The Cove as before, and Stargate: the video alone, no title, no dark (12-09) */
   /* CV is the screen after the last work (operator, 12-09: "from the last in work it scrolls to cv"): the text low in
      the middle, as the CV page had it, and no dark over the image */
   .wk[data-work="cv"]::after{display:none;}
-  /* the last screen fills the LARGE viewport: scrolled to the end with a phone's toolbar gone, nothing of the screen before it
-     shows above (12-09: "when fully scrolled down, nothing shows above the babyface") */
-  .wk[data-work="cv"]{min-height:100vh;min-height:100lvh;}
   .wk-cv{position:absolute;z-index:1;left:20px;right:20px;bottom:18vh;bottom:18svh;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;mix-blend-mode:difference;}
   .wk-cvhead{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);}
   .wk-cv p{margin:0;max-width:min(560px,80vw);font-size:clamp(14px,1.5vw,18px);line-height:1.5;color:#fff;}
@@ -84,12 +80,10 @@
      be centered"). External sites only, no pages of our own. Picker has a second one, its walkthrough on the frozen demo
      (10-30: "add a link under the github address to open the walkthrough on tomnaerland.com, similar style"). */
   .wk-body{text-align:center;}
-  /* the picker's screen runs a little past one screen: its three lines of links need room above the arrow (operator,
-     10-30: "the arrow is a bit too close to the bottom text, expand that section for some room") */
-  .wk[data-work="picker"]{min-height:calc(100vh + 110px);min-height:calc(100svh + 110px);}
-  /* ↓ at the foot of each screen but the last, straight on to the next; with every screen one screen tall they sit in
-     the same place (operator, 10-26: "with the new better spacing the arrows in the sections make sense") */
-  .wk-next{position:absolute;z-index:1;left:50%;bottom:1vh;bottom:1svh;transform:translate(-50%,0);padding:8px 16px;color:#fff;text-decoration:none;font-size:16px;line-height:1;mix-blend-mode:difference;animation:obx-bob 2.4s ease-in-out infinite;}
+  /* ↓ near the foot of each screen but the last, straight on to the next, in the same place on every screen: just above
+     the bottom of the SMALL viewport, so it shows with the toolbar up too (12-09, on Picker: "Here no arrow is"; its
+     screen ran 110 px longer for room above the arrow, 10-30, which put the arrow out of sight) */
+  .wk-next{position:absolute;z-index:1;left:50%;top:calc(99vh - 32px);top:calc(99svh - 32px);transform:translate(-50%,0);padding:8px 16px;color:#fff;text-decoration:none;font-size:16px;line-height:1;}   /* still and white (12-09: "Dont animate the arrow, and the arrow can stay white, not negative") */
   .wk-pre{display:inline-block;margin-top:6px;font-size:13px;letter-spacing:.01em;color:rgba(255,255,255,.7);}   /* 10-30: "Say Example: before that link", then "newline after example" */
   .wk-link{display:inline-block;margin-top:3px;font-size:14px;letter-spacing:.01em;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:rgba(255,255,255,.55);}   /* Helvetica: an underline, not a border under the line box (12-09: "the underline under the links is a bit unnatural now") */
   
@@ -479,7 +473,7 @@
 
   // ---- Work scrolls: one screen per work ----
   // The background is the work whose screen has come up past the middle of the viewport; it crossfades and only
-  // that video plays. The next work's label peeks above the bottom of the first screen.
+  // that video plays.
   var BGV=[].slice.call(document.querySelectorAll('#obx-work .obx-bgv'));
   var WORKS=[].slice.call(document.querySelectorAll('#obx-worklist .wk'));
   // Under WORK in the menu, a number per work, three to a row, the rows closer than the menu's (operator, 12-09: "WORK
