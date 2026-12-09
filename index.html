@@ -57,7 +57,7 @@
   html.obx-scroll #obx-worklist{display:block;}
   .wk{position:relative;display:block;min-height:100vh;min-height:100svh;padding:0 20px;}
   .wk[data-work="cove"]{min-height:calc(100vh - var(--peek,56px));min-height:calc(100svh - var(--peek,56px));}
-  .wk[data-work="cove"]::after{display:none;}   /* The Cove as before: the video alone, no title, no dark (12-09) */
+  .wk[data-work="cove"]::after,.wk[data-work="stargate"]::after{display:none;}   /* The Cove as before, and Stargate: the video alone, no title, no dark (12-09) */
   /* CV is the screen after the last work (operator, 12-09: "from the last in work it scrolls to cv"): the text low in
      the middle, as the CV page had it, and no dark over the image */
   .wk[data-work="cv"]::after{display:none;}
@@ -178,7 +178,7 @@
       <source src="bg/picker.mp4" type="video/mp4">
     </video>
     <video class="obx-bgv" data-work="stargate" preload="metadata" loop muted playsinline>
-      <source src="bg/contact.mp4?v=2" type="video/mp4">
+      <source src="bg/stargate.mp4" type="video/mp4">
     </video>
     <!-- CV, the screen after the last work: the ultrasound image covering, tilting a little with the phone (or the mouse) -->
     <div id="obx-cvimg" class="obx-bgv" data-work="cv" style="background:#000 center/cover no-repeat url(cv-bg.png);transform:scale(1.1);will-change:transform;"></div>
@@ -187,16 +187,6 @@
     </video>
     <canvas id="obx-workbloom" style="position:fixed;top:0;left:0;width:100%;display:block;pointer-events:none;"></canvas>
     <canvas id="obx-workcanvas" style="position:fixed;top:0;left:0;width:100%;display:block;mix-blend-mode:difference;pointer-events:none;"></canvas>
-  </div>
-
-  <div id="obx-contact" style="position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;background:#000;overflow:hidden;">
-    <video id="obx-video2" class="obx-bgv on" preload="metadata" loop muted playsinline>
-      <source src="bg/contact.mp4?v=2" type="video/mp4">
-    </video>
-    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;pointer-events:none;font-family:var(--hn);color:#fff;mix-blend-mode:difference;padding-bottom:18vh;">
-      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);">Contact</div>
-      <a id="obx-mail" href="#" style="font-size:clamp(18px,2.4vw,30px);letter-spacing:.01em;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:rgba(255,255,255,.45);">&nbsp;</a>
-    </div>
   </div>
 
 </div>
@@ -257,7 +247,6 @@
   <span id="obx-navwork" style="cursor:default;font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0 4px;line-height:1;">Work</span>
   <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,25px);margin-top:-6px;padding:0 0 6px;font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
   <a id="obx-navcv" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">CV</a>
-  <a id="obx-navcontact" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Contact</a>
 </nav>
 
 <script>
@@ -265,12 +254,13 @@
 (function(){
   // ---- element handles ----
   var EL = {};
-  ['wrap','nav','work','video','workcanvas','workbloom','worklist','contact','video2','cvimg','mail','cvmail',
-   'home','navwork','navworks','navcv','navcontact'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
+  ['wrap','nav','work','video','workcanvas','workbloom','worklist','cvimg','cvmail',
+   'home','navwork','navworks','navcv'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
 
   var DPR=Math.min(window.devicePixelRatio||1, 2);
   var A = { faces:[], octx:null, oh:0 };
-  // page: 'work' (the front page since 12-09: "remove the splash screen now, and go directly to work"), and 'contact'; CV is Work's last screen
+  // page: only 'work' (the front page since 12-09: "remove the splash screen now, and go directly to work"); CV is its last
+  // screen, and Contact is gone, the address under the CV (12-09: "Ta vekk contact")
   var S = { page:null, mailSet:false, _routing:false };
 
   // ================= geometry: the rig =================
@@ -449,7 +439,7 @@
   }
 
   // ---- pages ----
-  var NAVLINKS=[['navcv','cv'],['navcontact','contact']];   // WORK is a label: its numbers are underlined instead (12-09: "No underline under work either, only the numbers and cv")
+  var NAVLINKS=[['navcv','cv']];   // WORK is a label: its numbers are underlined instead (12-09: "No underline under work either, only the numbers and cv")
   function setNav(name){
     NAVLINKS.forEach(function(nl){ var el=EL[nl[0]]; if(!el) return;
       var on=(nl[1]===name);
@@ -459,33 +449,28 @@
     });
   }
   function setPage(name){
-    if(name!==S.page) window.scrollTo(0,0);   // Work always opens on the obelisk
+    if(name!==S.page) window.scrollTo(0,0);   // Work opens at its top
     document.documentElement.classList.toggle('obx-scroll', name==='work');
     S.page=name;
     setNav(name);
     if(name==='work'){ workPeek(); renderOverlay(); }
-    var pages={work:EL.work, contact:EL.contact};
+    var pages={work:EL.work};
     Object.keys(pages).forEach(function(k){ var el=pages[k]; if(!el) return; var on=(k===name);
       el.style.opacity=on?'1':'0'; el.style.pointerEvents=on?'auto':'none'; });
-    if(EL.mail) EL.mail.style.pointerEvents=(name==='contact')?'auto':'none';
-    [[EL.video2,'contact']].forEach(function(pv){ var v=pv[0]; if(!v) return;
-      if(name===pv[1]){ v.play().catch(function(){}); } else if(!v.paused){ v.pause(); } });
     S.bg=undefined; workScroll(); rigScroll();   // force: pick (or rest) the work backgrounds for this page
-    if(!S.mailSet){   // written in by the script, not in the page's text (on Contact and under the CV)
+    if(!S.mailSet && EL.cvmail){   // written in by the script, not in the page's text
       var u=['tom','naerland'].join('.'); var d=['gmail','com'].join('.');
       var addr=u+String.fromCharCode(64)+d;
-      [EL.mail, EL.cvmail].forEach(function(m){ if(m){ m.textContent=addr; m.href='mai'+'lto:'+addr; } }); S.mailSet=true;
+      EL.cvmail.textContent=addr; EL.cvmail.href='mai'+'lto:'+addr; S.mailSet=true;
     }
   }
 
   // ---- nav handlers ----
-  // Work is the front page, at "/": "Tom Nærland" and Work both open it; CV and Contact have their own paths.
+  // Work is the front page, at "/", and "Tom Nærland" opens it; CV, its last screen, has its own path.
   function goWork(e){ if(e) e.preventDefault(); setPage('work'); setUrl('/'); }
   function goCV(e){ if(e) e.preventDefault(); toScreen(CVSCREEN); setUrl('/cv'); }
-  function goContact(e){ if(e) e.preventDefault(); setPage('contact'); setUrl('/contact'); }
   EL.home.addEventListener('click', goWork);
   EL.navcv.addEventListener('click', goCV);
-  EL.navcontact.addEventListener('click', goContact);
 
   // ---- Work scrolls: one screen per work ----
   // The background is the work whose screen has come up past the middle of the viewport; it crossfades and only
@@ -566,11 +551,12 @@
       var i=WORKS.indexOf(a.parentNode); if(WORKS[i+1]) glide(WORKS[i+1]); });
   });
 
-  // ---- routes: "/" is Work. /cv and /contact are real URLs, and /work for old links: GitHub Pages
-  // serves work/index.html, cv/index.html and contact/index.html, which bounce to /#page; the router
+  // ---- routes: "/" is Work, /cv its CV screen; /work and /contact are kept for old links (Contact lands on
+  // the CV, where the address is now). GitHub Pages serves work/index.html, cv/index.html and
+  // contact/index.html, which bounce to /#page; the router
   // opens that page and rewrites back to the clean path. Clicking nav pushes the path; back/forward
   // re-apply it. ----
-  var ROUTES={work:goWork, cv:goCV, contact:goContact};
+  var ROUTES={work:goWork, cv:goCV, contact:goCV};
   function setUrl(path){
     if(location.protocol==='file:') return;
     try{
@@ -627,7 +613,6 @@
   (function loop(t){
     try{
       if(S.page==='work'){ BGV.forEach(function(v){ if(v.classList.contains('on') && v.play && v.paused) v.play().catch(function(){}); }); }
-      else if(S.page==='contact' && EL.video2 && EL.video2.paused){ EL.video2.play().catch(function(){}); }
       if(S.page==='work' && S.bg==='cv') cvTilt();
     }catch(e){ /* keep running */ }
     requestAnimationFrame(loop);
