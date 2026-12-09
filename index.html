@@ -53,7 +53,10 @@
   /* Fixed, like the videos, so the wrap (100svh) doesn't clip them, and drawn a quarter of a screen taller than it: when
      a phone's toolbar slides away the strip it leaves already has the tower and its bloom in it (12-09, Firefox: "there
      is this discontinuity since the viewport changes at the same time, can you render the bottom part outside the view"). */
-  #obx-worklist{display:none;position:relative;z-index:1;font-family:var(--hn);color:#fff;-webkit-font-smoothing:antialiased;}
+  /* All the text over the videos is in negative, as the menu is (operator, 12-09: "Do negative on all the text as it was
+     before", "on all, yes"): the list makes no stacking context of its own (no z-index), so each text block's difference
+     blend reads the backgrounds under it, not only the list. */
+  #obx-worklist{display:none;position:relative;font-family:var(--hn);color:#fff;-webkit-font-smoothing:antialiased;}
   html.obx-scroll #obx-worklist{display:block;}
   .wk{position:relative;display:block;min-height:100vh;min-height:100svh;padding:0 20px;}
   .wk[data-work="cove"]{min-height:calc(100vh - var(--peek,56px));min-height:calc(100svh - var(--peek,56px));}
@@ -64,16 +67,16 @@
   /* the last screen fills the LARGE viewport: scrolled to the end with a phone's toolbar gone, nothing of the screen before it
      shows above (12-09: "when fully scrolled down, nothing shows above the babyface") */
   .wk[data-work="cv"]{min-height:100vh;min-height:100lvh;}
-  .wk-cv{position:absolute;z-index:1;left:20px;right:20px;bottom:18vh;bottom:18svh;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,.55);}
+  .wk-cv{position:absolute;z-index:1;left:20px;right:20px;bottom:18vh;bottom:18svh;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;mix-blend-mode:difference;}
   .wk-cvhead{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);}
   .wk-cv p{margin:0;max-width:min(560px,80vw);font-size:clamp(14px,1.5vw,18px);line-height:1.5;color:#fff;}
   .wk-cv .wk-link{font-size:clamp(15px,1.6vw,19px);margin-top:0;}
   .wk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:75%;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));}
-  .wk-tag{position:relative;z-index:1;display:flex;justify-content:flex-end;gap:16px;align-items:baseline;height:var(--peek,56px);padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7);}
+  .wk-tag{position:relative;z-index:1;display:flex;justify-content:flex-end;gap:16px;align-items:baseline;height:var(--peek,56px);padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-transform:uppercase;mix-blend-mode:difference;}
   /* the tag is just the number and the year (operator, 10-26: "i want 01 2026, 02 2026, 03 2019 to be the title or the
      sections"); the name is the big title below. Plain 1 2 3 4 since 12-09, as in the menu: "Dont do 01 02 in the other titles, just use 1 2 3 4". */
   .wk-tag span{color:rgba(255,255,255,.85);}
-  .wk-body{position:absolute;z-index:1;left:20px;right:20px;top:76vh;top:76svh;text-shadow:0 1px 14px rgba(0,0,0,.55);}   /* the same line on every screen */
+  .wk-body{position:absolute;z-index:1;left:20px;right:20px;top:76vh;top:76svh;mix-blend-mode:difference;}   /* the same line on every screen */
   .wk-name{margin:0 0 18px;font-family:var(--hn);font-weight:700;font-size:clamp(30px,6.4vw,66px);line-height:.95;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#eef0f3;}   /* the indent balances the spacing after the last letter */
   .wk-desc{margin:0;max-width:600px;font-size:14px;line-height:1.55;letter-spacing:0;color:rgba(255,255,255,.88);}
   /* Each screen: its title, centred, and the full address it goes to under it; Obelisken has none for now (operator,
