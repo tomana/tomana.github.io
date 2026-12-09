@@ -58,6 +58,13 @@
   .wk{position:relative;display:block;min-height:100vh;min-height:100svh;padding:0 20px;}
   .wk[data-work="cove"]{min-height:calc(100vh - var(--peek,56px));min-height:calc(100svh - var(--peek,56px));}
   .wk[data-work="cove"]::after{display:none;}   /* The Cove as before: the video alone, no title, no dark (12-09) */
+  /* CV is the screen after the last work (operator, 12-09: "from the last in work it scrolls to cv"): the text low in
+     the middle, as the CV page had it, and no dark over the image */
+  .wk[data-work="cv"]::after{display:none;}
+  .wk-cv{position:absolute;z-index:1;left:20px;right:20px;bottom:18vh;bottom:18svh;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,.55);}
+  .wk-cvhead{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+  .wk-cv p{margin:0;max-width:min(560px,80vw);font-size:clamp(14px,1.5vw,18px);line-height:1.5;color:#fff;}
+  .wk-cv .wk-link{font-size:clamp(15px,1.6vw,19px);margin-top:0;}
   .wk::after{content:'';position:absolute;left:0;right:0;bottom:0;height:75%;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));}
   .wk-tag{position:relative;z-index:1;display:flex;justify-content:flex-end;gap:16px;align-items:baseline;height:var(--peek,56px);padding-top:16px;border-top:1px solid rgba(255,255,255,.28);font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7);}
   /* the tag is just the number and the year (operator, 10-26: "i want 01 2026, 02 2026, 03 2019 to be the title or the
@@ -173,6 +180,8 @@
     <video class="obx-bgv" data-work="stargate" preload="metadata" loop muted playsinline>
       <source src="bg/contact.mp4?v=2" type="video/mp4">
     </video>
+    <!-- CV, the screen after the last work: the ultrasound image covering, tilting a little with the phone (or the mouse) -->
+    <div id="obx-cvimg" class="obx-bgv" data-work="cv" style="background:#000 center/cover no-repeat url(cv-bg.png);transform:scale(1.1);will-change:transform;"></div>
     <video class="obx-bgv" data-work="illd" preload="metadata" loop muted playsinline poster="img/work/illd-vigeland.jpg">
       <source src="bg/illd.mp4" type="video/mp4">
     </video>
@@ -187,18 +196,6 @@
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;pointer-events:none;font-family:var(--hn);color:#fff;mix-blend-mode:difference;padding-bottom:18vh;">
       <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);">Contact</div>
       <a id="obx-mail" href="#" style="font-size:clamp(18px,2.4vw,30px);letter-spacing:.01em;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:rgba(255,255,255,.45);">&nbsp;</a>
-    </div>
-  </div>
-
-  <div id="obx-cv" style="position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;background:#000;overflow:hidden;">
-    <!-- the ultrasound image placed as on the published page (centred, covering), edge to edge, tilting a little with the
-         phone (or the mouse). Shown whole, and then over a blur, for a while on 10-26; the operator: "No, just use the
-         image again". -->
-    <div id="obx-cvimg" style="position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;background:#000 center/cover no-repeat url(cv-bg.png);transform:scale(1.1);will-change:transform;"></div>
-    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;pointer-events:none;font-family:var(--hn);color:#fff;mix-blend-mode:difference;padding-bottom:18vh;">
-      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);">CV</div>
-      <p style="margin:0;max-width:min(560px,80vw);text-align:center;font-size:clamp(14px,1.5vw,18px);line-height:1.5;letter-spacing:0;color:#fff;">Ultrasound Software Engineer, Master of Mathematics, small-stage noise, visualization and realtime reprojection artist</p>
-      <a id="obx-cvmail" href="#" style="font-size:clamp(15px,1.6vw,19px);letter-spacing:.01em;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:rgba(255,255,255,.45);">&nbsp;</a>
     </div>
   </div>
 
@@ -245,12 +242,20 @@
       <h2 class="wk-name">Illd</h2>
       <a class="wk-link" href="https://vimeo.com/327783057" target="_blank" rel="noopener">vimeo.com/327783057</a>
     </div>
+    <a class="wk-next" href="#" aria-label="CV">&#8595;</a>
+  </article>
+  <article class="wk" data-work="cv">
+    <div class="wk-cv">
+      <div class="wk-cvhead">CV</div>
+      <p>Ultrasound Software Engineer, Master of Mathematics, small-stage noise, visualization and realtime reprojection artist</p>
+      <a id="obx-cvmail" class="wk-link" href="#">&nbsp;</a>
+    </div>
   </article>
 </section>
 <nav id="obx-nav" style="position:fixed;top:20px;left:20px;z-index:30;display:flex;flex-direction:column;gap:6px;font-family:var(--hn);color:#fff;mix-blend-mode:difference;opacity:1;transition:opacity .45s ease;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;">
   <a id="obx-home" href="/" style="font-size:15px;font-weight:400;letter-spacing:.01em;text-transform:none;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Tom Nærland</a>
   <span id="obx-navwork" style="cursor:default;font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0 4px;line-height:1;">Work</span>
-  <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,30px);margin-top:-6px;padding:0 0 6px;font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
+  <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,25px);margin-top:-6px;padding:0 0 6px;font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
   <a id="obx-navcv" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">CV</a>
   <a id="obx-navcontact" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Contact</a>
 </nav>
@@ -260,12 +265,12 @@
 (function(){
   // ---- element handles ----
   var EL = {};
-  ['wrap','nav','work','video','workcanvas','workbloom','worklist','contact','video2','cvimg','mail','cvmail','cv',
+  ['wrap','nav','work','video','workcanvas','workbloom','worklist','contact','video2','cvimg','mail','cvmail',
    'home','navwork','navworks','navcv','navcontact'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
 
   var DPR=Math.min(window.devicePixelRatio||1, 2);
   var A = { faces:[], octx:null, oh:0 };
-  // page: 'work' (the front page since 12-09: "remove the splash screen now, and go directly to work"), 'cv', 'contact'
+  // page: 'work' (the front page since 12-09: "remove the splash screen now, and go directly to work"), and 'contact'; CV is Work's last screen
   var S = { page:null, mailSet:false, _routing:false };
 
   // ================= geometry: the rig =================
@@ -444,7 +449,7 @@
   }
 
   // ---- pages ----
-  var NAVLINKS=[['navwork','work'],['navcv','cv'],['navcontact','contact']];
+  var NAVLINKS=[['navcv','cv'],['navcontact','contact']];   // WORK is a label: its numbers are underlined instead (12-09: "No underline under work either, only the numbers and cv")
   function setNav(name){
     NAVLINKS.forEach(function(nl){ var el=EL[nl[0]]; if(!el) return;
       var on=(nl[1]===name);
@@ -459,15 +464,14 @@
     S.page=name;
     setNav(name);
     if(name==='work'){ workPeek(); renderOverlay(); }
-    var pages={work:EL.work, contact:EL.contact, cv:EL.cv};
+    var pages={work:EL.work, contact:EL.contact};
     Object.keys(pages).forEach(function(k){ var el=pages[k]; if(!el) return; var on=(k===name);
       el.style.opacity=on?'1':'0'; el.style.pointerEvents=on?'auto':'none'; });
     if(EL.mail) EL.mail.style.pointerEvents=(name==='contact')?'auto':'none';
-    if(EL.cvmail) EL.cvmail.style.pointerEvents=(name==='cv')?'auto':'none';   // the address on CV too (12-09)
     [[EL.video2,'contact']].forEach(function(pv){ var v=pv[0]; if(!v) return;
       if(name===pv[1]){ v.play().catch(function(){}); } else if(!v.paused){ v.pause(); } });
     S.bg=undefined; workScroll(); rigScroll();   // force: pick (or rest) the work backgrounds for this page
-    if((name==='contact' || name==='cv') && !S.mailSet){
+    if(!S.mailSet){   // written in by the script, not in the page's text (on Contact and under the CV)
       var u=['tom','naerland'].join('.'); var d=['gmail','com'].join('.');
       var addr=u+String.fromCharCode(64)+d;
       [EL.mail, EL.cvmail].forEach(function(m){ if(m){ m.textContent=addr; m.href='mai'+'lto:'+addr; } }); S.mailSet=true;
@@ -477,7 +481,7 @@
   // ---- nav handlers ----
   // Work is the front page, at "/": "Tom Nærland" and Work both open it; CV and Contact have their own paths.
   function goWork(e){ if(e) e.preventDefault(); setPage('work'); setUrl('/'); }
-  function goCV(e){ if(e) e.preventDefault(); setPage('cv'); setUrl('/cv'); }
+  function goCV(e){ if(e) e.preventDefault(); toScreen(CVSCREEN); setUrl('/cv'); }
   function goContact(e){ if(e) e.preventDefault(); setPage('contact'); setUrl('/contact'); }
   EL.home.addEventListener('click', goWork);
   EL.navcv.addEventListener('click', goCV);
@@ -492,11 +496,18 @@
   // newline 1  2  3, with links to the different pages and it will wrap after three, and be underlined when viewed", then
   // "New line 4, not as spaced as the others"): a number opens Work at that screen, the one on screen is underlined
   // (workScroll). WORK itself is only their label ("Make work not clickable").
-  var NAVWORKS=WORKS.map(function(w,i){
+  var CVSCREEN=WORKS.filter(function(w){ return w.getAttribute('data-work')==='cv'; })[0];
+  var NUMBERED=WORKS.filter(function(w){ return w!==CVSCREEN; });
+  // to a screen: a glide within Work, straight there from another page
+  function toScreen(w){
+    if(S.page!=='work'){ setPage('work'); if(w) window.scrollTo(0, w.getBoundingClientRect().top+(window.scrollY||0)); }
+    else if(w) glide(w);
+  }
+  var NAVWORKS=NUMBERED.map(function(w,i){
     var a=document.createElement('a'); a.href='#'; a.textContent=String(i+1);
     var t=w.querySelector('.wk-name'); a.setAttribute('aria-label', t ? t.textContent : w.getAttribute('data-name'));   // The Cove and Stargate have no title
     a.style.cssText='width:fit-content;padding:4px 0;color:currentColor;text-decoration:none;text-underline-offset:.24em;text-decoration-thickness:1px;';
-    a.addEventListener('click', function(e){ e.preventDefault(); if(S.page!=='work') goWork(); glide(w); });
+    a.addEventListener('click', function(e){ e.preventDefault(); toScreen(w); });
     if(EL.navworks) EL.navworks.appendChild(a);
     return a;
   });
@@ -512,7 +523,12 @@
     var name = S.page==='work' ? activeWork() : null;
     if(name===S.bg) return;
     S.bg=name;
-    NAVWORKS.forEach(function(a,i){ a.style.textDecorationLine = WORKS[i].getAttribute('data-work')===name ? 'underline' : 'none'; });
+    NAVWORKS.forEach(function(a,i){ a.style.textDecorationLine = NUMBERED[i].getAttribute('data-work')===name ? 'underline' : 'none'; });
+    if(S.page==='work'){
+      setNav(name==='cv' ? 'cv' : 'work');   // on the CV screen the menu says CV, and the address is /cv
+      var path=name==='cv' ? '/cv' : '/';
+      if(location.protocol!=='file:' && location.pathname!==path){ try{ history.replaceState(null,'',path); }catch(e){} }
+    }
     BGV.forEach(function(v){
       var on=(v.getAttribute('data-work')===name);
       v.classList.toggle('on', on || (!name && v===EL.video));   // off Work, the first screen's video waits underneath
@@ -522,9 +538,9 @@
         if(st && !v._started){ v._started=true;
           if(v.readyState>=1) v.currentTime=st;
           else v.addEventListener('loadedmetadata', function(){ v.currentTime=st; }, {once:true}); }
-        v.play().catch(function(){});
+        if(v.play) v.play().catch(function(){});
       }
-      else if(!v.paused){ setTimeout(function(){ if(!v.classList.contains('on') || S.page!=='work') v.pause(); }, 950); }
+      else if(v.pause && !v.paused){ setTimeout(function(){ if(!v.classList.contains('on') || S.page!=='work') v.pause(); }, 950); }
     });
   }
   window.addEventListener('scroll', workScroll, {passive:true});
@@ -610,9 +626,9 @@
   }
   (function loop(t){
     try{
-      if(S.page==='work'){ BGV.forEach(function(v){ if(v.classList.contains('on') && v.paused) v.play().catch(function(){}); }); }
+      if(S.page==='work'){ BGV.forEach(function(v){ if(v.classList.contains('on') && v.play && v.paused) v.play().catch(function(){}); }); }
       else if(S.page==='contact' && EL.video2 && EL.video2.paused){ EL.video2.play().catch(function(){}); }
-      if(S.page==='cv') cvTilt();
+      if(S.page==='work' && S.bg==='cv') cvTilt();
     }catch(e){ /* keep running */ }
     requestAnimationFrame(loop);
   })(performance.now());
