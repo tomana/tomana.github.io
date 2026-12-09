@@ -239,6 +239,7 @@
 <nav id="obx-nav" style="position:fixed;top:20px;left:20px;z-index:30;display:flex;flex-direction:column;gap:6px;font-family:var(--hn);color:#fff;mix-blend-mode:difference;opacity:1;transition:opacity .45s ease;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;">
   <a id="obx-home" href="/" style="font-size:15px;font-weight:400;letter-spacing:.01em;text-transform:none;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Tom Nærland</a>
   <a id="obx-navwork" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Work</a>
+  <div id="obx-navworks" style="display:grid;grid-template-columns:repeat(3,30px);font-size:13px;font-weight:400;letter-spacing:.09em;line-height:1;"></div>
   <a id="obx-navcv" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">CV</a>
   <a id="obx-navcontact" href="#" style="font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:currentColor;opacity:1;transition:opacity .25s;width:fit-content;padding:10px 0;line-height:1;">Contact</a>
 </nav>
@@ -249,7 +250,7 @@
   // ---- element handles ----
   var EL = {};
   ['wrap','nav','work','video','workcanvas','workbloom','workmore','worklist','contact','video2','cvimg','mail','cv',
-   'home','navwork','navcv','navcontact'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
+   'home','navwork','navworks','navcv','navcontact'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
 
   var DPR=Math.min(window.devicePixelRatio||1, 2);
   var A = { faces:[], octx:null, oh:0 };
@@ -477,6 +478,17 @@
   // out while another work is up. The next work's label peeks above the bottom of the first screen.
   var BGV=[].slice.call(document.querySelectorAll('#obx-work .obx-bgv'));
   var WORKS=[].slice.call(document.querySelectorAll('#obx-worklist .wk'));
+  // Under WORK in the menu, a number per work, three to a row (operator, 12-09: "WORK newline 1  2  3, with links to the
+  // different pages and it will wrap after three, and be underlined when viewed"): a number opens Work at that screen,
+  // and the one on screen is underlined (workScroll).
+  var NAVWORKS=WORKS.map(function(w,i){
+    var a=document.createElement('a'); a.href='#'; a.textContent=String(i+1);
+    a.setAttribute('aria-label', w.querySelector('.wk-name').textContent);
+    a.style.cssText='width:fit-content;padding:10px 0;color:currentColor;text-decoration:none;text-underline-offset:.24em;text-decoration-thickness:1px;';
+    a.addEventListener('click', function(e){ e.preventDefault(); if(S.page!=='work') goWork(); glide(w); });
+    if(EL.navworks) EL.navworks.appendChild(a);
+    return a;
+  });
   function workPeek(){
     S.peek=56; document.documentElement.style.setProperty('--peek', S.peek+'px');
   }
@@ -489,6 +501,7 @@
     var name = S.page==='work' ? activeWork() : null;
     if(name===S.bg) return;
     S.bg=name;
+    NAVWORKS.forEach(function(a,i){ a.style.textDecorationLine = WORKS[i].getAttribute('data-work')===name ? 'underline' : 'none'; });
     BGV.forEach(function(v){
       var on=(v.getAttribute('data-work')===name);
       v.classList.toggle('on', on || (!name && v===EL.video));   // off Work, the first screen's video waits underneath
