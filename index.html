@@ -180,7 +180,7 @@
     <video class="obx-bgv" data-work="stargate" preload="metadata" loop muted playsinline>
       <source src="bg/stargate.mp4" type="video/mp4">
     </video>
-    <!-- CV, the screen after the last work: the ultrasound image covering, tilting a little with the phone (or the mouse) -->
+    <!-- CV, the screen after the last work: the ultrasound image covering, tilting a little with the phone -->
     <div id="obx-cvimg" class="obx-bgv" data-work="cv" style="background:#000 center/cover no-repeat url(cv-bg.png);transform:scale(1.1);will-change:transform;"></div>
     <video class="obx-bgv" data-work="illd" preload="metadata" loop muted playsinline poster="img/work/illd-vigeland.jpg">
       <source src="bg/illd.mp4" type="video/mp4">
@@ -573,20 +573,15 @@
 
   // ---- CV: the image tilts a little with the phone ----
   // Device orientation, measured against a slowly following rest position, so it answers a turn of the hand and settles
-  // back while the phone is held still at any angle; at most 6 degrees, eased. No gyroscope (a computer): the mouse.
+  // back while the phone is held still at any angle; at most 6 degrees, eased. No gyroscope (a computer): it stays still.
   // iOS asks permission, on the first tap.
-  var TILT={x:0,y:0,tx:0,ty:0,b0:null,g0:null,gyro:false};
+  var TILT={x:0,y:0,tx:0,ty:0,b0:null,g0:null};
   window.addEventListener('deviceorientation', function(e){
     if(e.beta==null || e.gamma==null) return;
-    TILT.gyro=true;
     if(TILT.b0==null){ TILT.b0=e.beta; TILT.g0=e.gamma; }
     TILT.b0+=(e.beta-TILT.b0)*0.02; TILT.g0+=(e.gamma-TILT.g0)*0.02;
     TILT.tx=Math.max(-6,Math.min(6,(e.beta-TILT.b0)*0.5)); TILT.ty=Math.max(-6,Math.min(6,(e.gamma-TILT.g0)*0.5));
   }, true);
-  window.addEventListener('mousemove', function(e){
-    if(TILT.gyro) return;
-    TILT.tx=(0.5-e.clientY/window.innerHeight)*6; TILT.ty=(e.clientX/window.innerWidth-0.5)*6;
-  }, {passive:true});
   document.addEventListener('click', function ask(){
     var D=window.DeviceOrientationEvent;
     if(D && typeof D.requestPermission==='function') D.requestPermission().catch(function(){});
