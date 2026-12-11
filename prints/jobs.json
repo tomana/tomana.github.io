@@ -1,53 +1,55 @@
 [
  {
-  "id": "cove-cradle-v2-h2d",
-  "title": "Cove cradle v2 · the cage and its parts",
+  "id": "cove-cradle-v2",
+  "title": "Cove cradle v2",
   "date": "2026-12-11",
-  "printer": "Bambu H2D",
   "material": "PETG",
-  "zip": "cove-cradle-v2-h2d.zip",
-  "plates": [
+  "zip": "cove-cradle-v2.zip",
+  "mb": 4.5,
+  "sets": [
    {
-    "file": "cove_coupons.3mf",
-    "note": "first: fit tests"
+    "dir": "h2d",
+    "printer": "Bambu H2D",
+    "plates": [
+     {
+      "file": "cove_coupons.3mf",
+      "note": "first: fit tests"
+     },
+     {
+      "file": "cove_cage.3mf",
+      "note": "tree supports"
+     },
+     {
+      "file": "cove_lid.3mf",
+      "note": ""
+     },
+     {
+      "file": "cove_back_frame.3mf",
+      "note": ""
+     },
+     {
+      "file": "cove_hub.3mf",
+      "note": "standing at 45° on its flat, as laid out"
+     }
+    ]
    },
    {
-    "file": "cove_cage.3mf",
-    "note": "tree supports"
-   },
-   {
-    "file": "cove_lid.3mf",
-    "note": ""
-   },
-   {
-    "file": "cove_back_frame.3mf",
-    "note": ""
-   },
-   {
-    "file": "cove_hub.3mf",
-    "note": "standing at 45° on its flat, as laid out"
-   }
-  ]
- },
- {
-  "id": "cove-cradle-v2-k1max",
-  "title": "Cove cradle v2 · the fixture",
-  "date": "2026-12-11",
-  "printer": "Creality K1 Max",
-  "material": "PETG",
-  "zip": "cove-cradle-v2-k1max.zip",
-  "plates": [
-   {
-    "file": "cove_arches.3mf",
-    "note": "both arch pieces, standing at 45° on their flats, as laid out"
-   },
-   {
-    "file": "cove_brackets_1.3mf",
-    "note": "three brackets at 45° on their flats (both rear, the right front)"
-   },
-   {
-    "file": "cove_brackets_2.3mf",
-    "note": "the left front bracket, the same way"
+    "dir": "k1max",
+    "printer": "Creality K1 Max",
+    "plates": [
+     {
+      "file": "cove_arches.3mf",
+      "note": "both arch pieces, standing at 45° on their flats, as laid out"
+     },
+     {
+      "file": "cove_brackets_1.3mf",
+      "note": "three brackets at 45° on their flats (both rear, the right front)"
+     },
+     {
+      "file": "cove_brackets_2.3mf",
+      "note": "the left front bracket, the same way"
+     }
+    ]
    }
   ]
  }
