@@ -5,7 +5,7 @@
   "date": "2026-12-11",
   "material": "PETG",
   "zip": "cove-cradle-v2.zip",
-  "mb": 4.5,
+  "mb": 9.0,
   "sets": [
    {
     "dir": "h2d",
@@ -17,7 +17,7 @@
      },
      {
       "file": "cove_cage.3mf",
-      "note": "tree supports"
+      "note": "tree supports at 44°; the back frame standing in front, its own 8 mm brim"
      },
      {
       "file": "cove_lid.3mf",
@@ -25,11 +25,31 @@
      },
      {
       "file": "cove_back_frame.3mf",
-      "note": ""
+      "note": "standing on its top edge; an 8 mm brim, supports under its window"
      },
      {
       "file": "cove_hub.3mf",
-      "note": "standing at 45° on its flat, as laid out"
+      "note": "at 45° on its flat; it leans, so print it from a lid + hub project (propped)"
+     },
+     {
+      "file": "cove_cage_h2d_06_project.3mf",
+      "note": "Bambu project, 0.6 nozzle: the cage and the back frame, supports and brims set"
+     },
+     {
+      "file": "cove_arches_back_frame_h2d_06_project.3mf",
+      "note": "Bambu project: both arches propped and the back frame, the right nozzle alone"
+     },
+     {
+      "file": "cove_arches_back_frame_lid_h2d_06_project.3mf",
+      "note": "the same, and the lid on a second plate"
+     },
+     {
+      "file": "cove_back_frame_h2d_06_project.3mf",
+      "note": "Bambu project: the back frame alone, standing"
+     },
+     {
+      "file": "cove_lid_hub_h2d_06_project.3mf",
+      "note": "Bambu project: the lid and the hub, propped - the last plate"
      }
     ]
    },
@@ -39,15 +59,23 @@
     "plates": [
      {
       "file": "cove_arches.3mf",
-      "note": "both arch pieces, standing at 45° on their flats, as laid out"
+      "note": "both arch pieces at 45° on their flats; they lean, so print them from a project (propped)"
      },
      {
-      "file": "cove_brackets_1.3mf",
-      "note": "three brackets at 45° on their flats (both rear, the right front)"
+      "file": "cove_brackets.3mf",
+      "note": "all four at 45° on their flats, nested; an 8 mm brim"
      },
      {
-      "file": "cove_brackets_2.3mf",
-      "note": "the left front bracket, the same way"
+      "file": "cove_arches_k1max_project.3mf",
+      "note": "Bambu project: both arches propped (12 h 05)"
+     },
+     {
+      "file": "cove_brackets_k1max_project.3mf",
+      "note": "Bambu project: the four brackets, no supports (13 h 33)"
+     },
+     {
+      "file": "cove_lid_hub_k1max_project.3mf",
+      "note": "Bambu project: the lid and the hub, propped (3 h 18)"
      }
     ]
    }
