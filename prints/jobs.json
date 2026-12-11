@@ -5,188 +5,32 @@
   "date": "2026-12-11",
   "printer": "Bambu H2D",
   "material": "PETG",
-  "source": "illd-ii e77bb2431",
-  "zip": {
-   "file": "cove-cradle-v2.zip",
-   "mb": 1.7
-  },
-  "pictures": [
-   {
-    "file": "upright_v2_print.png",
-    "caption": "the plates as they lie on the bed"
-   },
-   {
-    "file": "upright_v2_unit_front.png",
-    "caption": "put together, with the projector and the camera"
-   }
-  ],
+  "zip": "cove-cradle-v2.zip",
   "plates": [
    {
     "file": "cove_coupons.3mf",
-    "parts": [
-     {
-      "file": "cove_coupon_rim.stl",
-      "size": [
-       22,
-       68,
-       29
-      ],
-      "grams": 29
-     },
-     {
-      "file": "cove_coupon_arch.stl",
-      "size": [
-       46,
-       140,
-       25
-      ],
-      "grams": 84
-     },
-     {
-      "file": "cove_coupon_tongue.stl",
-      "size": [
-       17,
-       30,
-       14
-      ],
-      "grams": 7
-     },
-     {
-      "file": "cove_coupon_slot.stl",
-      "size": [
-       14,
-       22,
-       36
-      ],
-      "grams": 12
-     }
-    ],
-    "note": "first: fit tests of the wheel in its channel and the dovetail"
+    "note": "first: fit tests"
    },
    {
     "file": "cove_cage.3mf",
-    "parts": [
-     {
-      "file": "cove_cage.stl",
-      "size": [
-       255,
-       258,
-       213
-      ],
-      "grams": 1223
-     }
-    ],
-    "note": "H2D only, one nozzle; upright on its tray. Tree supports (PETG), or the second nozzle for the interfaces"
+    "note": "tree supports"
    },
    {
     "file": "cove_arches.3mf",
-    "parts": [
-     {
-      "file": "cove_arch_right.stl",
-      "size": [
-       153,
-       282,
-       25
-      ],
-      "grams": 374
-     },
-     {
-      "file": "cove_arch_left.stl",
-      "size": [
-       153,
-       282,
-       25
-      ],
-      "grams": 374
-     }
-    ],
-    "note": "H2D only; each on its outer face"
+    "note": ""
    },
    {
     "file": "cove_lid.3mf",
-    "parts": [
-     {
-      "file": "cove_lid.stl",
-      "size": [
-       241,
-       72,
-       76
-      ],
-      "grams": 141
-     }
-    ],
-    "note": "on its underside, the cheeks up"
+    "note": ""
    },
    {
     "file": "cove_back_frame.3mf",
-    "parts": [
-     {
-      "file": "cove_back_frame.stl",
-      "size": [
-       222,
-       200,
-       14
-      ],
-      "grams": 205
-     }
-    ],
-    "note": "on its front face"
+    "note": ""
    },
    {
     "file": "cove_brackets.3mf",
-    "parts": [
-     {
-      "file": "cove_bracket_right_rear.stl",
-      "size": [
-       273,
-       74,
-       37
-      ],
-      "grams": 276
-     },
-     {
-      "file": "cove_bracket_right_front.stl",
-      "size": [
-       273,
-       55,
-       37
-      ],
-      "grams": 209
-     },
-     {
-      "file": "cove_bracket_left_rear.stl",
-      "size": [
-       273,
-       74,
-       37
-      ],
-      "grams": 276
-     },
-     {
-      "file": "cove_bracket_left_front.stl",
-      "size": [
-       273,
-       55,
-       37
-      ],
-      "grams": 209
-     }
-    ],
     "note": "lean each 45° on its land in the slicer"
    }
-  ],
-  "notes": [
-   "Print the coupons first: the rim's sector should slide along the arch's channel, and the tongue down its slot. If either binds or rattles, stop before the big plates.",
-   "The cage has about 190 cm² facing down past 45° (the wheels' lower arcs, the front bar's underside, the top runs, the rounded corners).",
-   "The weights are for solid parts; the slicer's will be lower.",
-   "The lid, the back frame and the brackets fit the K1 Max too."
-  ],
-  "hardware": [
-   "the lid: 4 × M3 × 10 socket head and washers, into 10 M3 heat-set inserts (holes Ø 4.0 × 8.4, try one in a scrap first)",
-   "the arch pieces to the brackets: 10 × M6 × 20 countersunk and 10 M6 nuts",
-   "the projector: a 1/4\"-20 × 5/8\" screw up through the tray",
-   "the camera: 4 × M2.5 × 10 in the lid's arc slots",
-   "4 zip ties through the clamp bar"
   ]
  }
 ]
