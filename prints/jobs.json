@@ -28,6 +28,10 @@
     "note": ""
    },
    {
+    "file": "cove_hub.3mf",
+    "note": "the cable hub, on its back"
+   },
+   {
     "file": "cove_brackets.3mf",
     "note": "lean each 45° on its land in the slicer"
    }
