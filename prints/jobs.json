@@ -1,11 +1,11 @@
 [
  {
-  "id": "cove-cradle-v2",
-  "title": "Cove upright cradle v2",
+  "id": "cove-cradle-v2-h2d",
+  "title": "Cove cradle v2 · the cage and its parts",
   "date": "2026-12-11",
   "printer": "Bambu H2D",
   "material": "PETG",
-  "zip": "cove-cradle-v2.zip",
+  "zip": "cove-cradle-v2-h2d.zip",
   "plates": [
    {
     "file": "cove_coupons.3mf",
@@ -14,10 +14,6 @@
    {
     "file": "cove_cage.3mf",
     "note": "tree supports"
-   },
-   {
-    "file": "cove_arches.3mf",
-    "note": ""
    },
    {
     "file": "cove_lid.3mf",
@@ -29,11 +25,29 @@
    },
    {
     "file": "cove_hub.3mf",
-    "note": "the cable hub: standing at 45° on its flat, as laid out"
+    "note": "standing at 45° on its flat, as laid out"
+   }
+  ]
+ },
+ {
+  "id": "cove-cradle-v2-k1max",
+  "title": "Cove cradle v2 · the fixture",
+  "date": "2026-12-11",
+  "printer": "Creality K1 Max",
+  "material": "PETG",
+  "zip": "cove-cradle-v2-k1max.zip",
+  "plates": [
+   {
+    "file": "cove_arches.3mf",
+    "note": "both arch pieces, standing at 45° on their flats, as laid out"
    },
    {
-    "file": "cove_brackets.3mf",
-    "note": "lean each 45° on its land in the slicer"
+    "file": "cove_brackets_1.3mf",
+    "note": "three brackets at 45° on their flats (both rear, the right front)"
+   },
+   {
+    "file": "cove_brackets_2.3mf",
+    "note": "the left front bracket, the same way"
    }
   ]
  }
