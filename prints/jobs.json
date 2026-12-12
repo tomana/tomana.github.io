@@ -14,6 +14,10 @@
      {
       "file": "cove_peli_h2d_one_plate.3mf",
       "note": "everything on one plate, upright, on the right nozzle; how to print it and put it together: AGENTS.md in the zip"
+     },
+     {
+      "file": "cove_back_frame.3mf",
+      "note": "the back frame for the new cage, standing on its top edge (the old one doesn't fit: its tongues start lower)"
      }
     ]
    },
