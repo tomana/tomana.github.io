@@ -5,7 +5,7 @@
   "date": "2026-12-12",
   "material": "PETG",
   "zip": "cove-cradle-1557.zip",
-  "mb": 6.3,
+  "mb": 6.2,
   "sets": [
    {
     "dir": "h2d",
@@ -13,7 +13,7 @@
     "plates": [
      {
       "file": "cove_peli_h2d_one_plate.3mf",
-      "note": "everything on one plate, upright, inside the right nozzle's reach; supports as AGENTS.md says"
+      "note": "everything on one plate, upright, on the right nozzle; how to print it and put it together: AGENTS.md in the zip"
      }
     ]
    }
