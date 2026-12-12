@@ -1,5 +1,25 @@
 [
  {
+  "id": "cove-cradle-1557",
+  "title": "Cove cradle, the 1557 frame (wheel 110)",
+  "date": "2026-12-12",
+  "material": "PETG",
+  "zip": "cove-cradle-1557.zip",
+  "mb": 6.3,
+  "sets": [
+   {
+    "dir": "h2d",
+    "printer": "Bambu H2D",
+    "plates": [
+     {
+      "file": "cove_peli_h2d_one_plate.3mf",
+      "note": "everything on one plate, upright, inside the right nozzle's reach; supports as AGENTS.md says"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "cove-cradle-v2",
   "title": "Cove cradle v2",
   "date": "2026-12-11",
