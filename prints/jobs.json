@@ -1,11 +1,11 @@
 [
  {
   "id": "cove-cradle-1557",
-  "title": "Cove cradle, the 1557 frame (wheel 110)",
+  "title": "Cove cradle, wheel 110: the 1557 frame, and the box's arch pieces",
   "date": "2026-12-12",
   "material": "PETG",
   "zip": "cove-cradle-1557.zip",
-  "mb": 6.2,
+  "mb": 6.8,
   "sets": [
    {
     "dir": "h2d",
@@ -14,6 +14,16 @@
      {
       "file": "cove_peli_h2d_one_plate.3mf",
       "note": "everything on one plate, upright, on the right nozzle; how to print it and put it together: AGENTS.md in the zip"
+     }
+    ]
+   },
+   {
+    "dir": "box_k1max",
+    "printer": "The box (T-slot): Creality K1 Max, or any 300 bed",
+    "plates": [
+     {
+      "file": "cove_arches.3mf",
+      "note": "the arch pieces for the new cage, on the printed brackets; at 45 deg on their lands, propped like the old ones (AGENTS.md)"
      }
     ]
    }
