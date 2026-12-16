@@ -13,7 +13,7 @@
     "plates": [
      {
       "file": "cove_panel_peg_45_h2d.3mf",
-      "note": "a full set for strength: the block, the peg and the tightest collet at 45 degrees, the shims and rings flat; turn on supports (tree, on build plate only); AGENTS.md has why"
+      "note": "a full set for strength: the block, the peg (glue face up) and the tightest collet at 45 degrees, the shims and rings flat; turn on supports (tree, on build plate only); 30 % gyroid; AGENTS.md has why"
      },
      {
       "file": "cove_panel_peg_h2d.3mf",
