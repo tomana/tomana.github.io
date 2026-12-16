@@ -5,7 +5,7 @@
   "date": "2026-12-16",
   "material": "PETG",
   "zip": "cove-panel-peg.zip",
-  "mb": 0.7,
+  "mb": 0.8,
   "sets": [
    {
     "dir": "h2d",
@@ -14,6 +14,10 @@
      {
       "file": "cove_panel_peg_h2d.3mf",
       "note": "one peg: the block, the peg, the two shims and three collets to try (1-3 notches, tightest to loosest); in the middle, either nozzle; how to print and test it: AGENTS.md in the zip"
+     },
+     {
+      "file": "cove_panel_peg_collet45_h2d.3mf",
+      "note": "the tightest collet (1 notch) tilted 45 degrees for strength; turn on supports (tree, on build plate only) for its flange's low edge; AGENTS.md has why"
      }
     ]
    }
