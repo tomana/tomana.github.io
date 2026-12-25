@@ -59,7 +59,14 @@
   #obx-worklist{display:none;position:relative;font-family:var(--hn);color:#fff;-webkit-font-smoothing:antialiased;}
   html.obx-scroll #obx-worklist{display:block;}
   .wk{position:relative;display:block;min-height:100vh;min-height:100lvh;padding:0 20px;}
-  .wk[data-work="cove"]::after,.wk[data-work="stargate"]::after{display:none;}   /* The Cove as before, and Stargate: the video alone, no title, no dark (12-09) */
+  .wk[data-work="cove"]::after,.wk[data-work="stargate"]::after{display:none;}
+  /* Obelisken opens on its video alone: two thirds of a screen of it before the tower and the title come up (12-25:
+     "lag rom over modellen så videoen kan vises før modellen kommer, ca 2/3 av den nåværende høyden"). The tower is
+     drawn --lead further down (rigScroll reads it off the title's margin); its ↓ is at the screen's foot, after the tower:
+     on the lead-in the tower's top peeks where a ↓ would be. */
+  .wk[data-work="obelisken"]{--lead:66.667vh;--lead:66.667lvh;min-height:166.667vh;min-height:calc(100lvh + var(--lead));}
+  .wk[data-work="obelisken"] .wk-body,.wk[data-work="obelisken"] .wk-next{margin-top:var(--lead);}
+  .wk[data-work="obelisken"]::after{height:75vh;height:75lvh;}   /* The Cove as before, and Stargate: the video alone, no title, no dark (12-09) */
   /* CV is the screen after the last work (operator, 12-09: "from the last in work it scrolls to cv"): the text low in
      the middle, as the CV page had it, and no dark over the image */
   .wk[data-work="cv"]::after{display:none;}
@@ -531,9 +538,11 @@
   // the tower is drawn for the Obelisken screen standing at the top of the viewport; shift it (and the bloom) by
   // where that screen is now, so it comes up from below and leaves over the top with it
   var OBX=WORKS.filter(function(w){ return w.getAttribute('data-work')==='obelisken'; })[0], BLOOM=document.getElementById('obx-workbloom');
+  var OBXBODY=OBX && OBX.querySelector('.wk-body');
+  function obxLead(){ return OBXBODY ? parseFloat(getComputedStyle(OBXBODY).marginTop)||0 : 0; }
   function rigScroll(){
     if(!OBX || S.page!=='work') return;
-    var t='translate3d(0,'+Math.round(OBX.getBoundingClientRect().top)+'px,0)';
+    var t='translate3d(0,'+Math.round(OBX.getBoundingClientRect().top+obxLead())+'px,0)';
     if(EL.workcanvas) EL.workcanvas.style.transform=t;
     if(BLOOM) BLOOM.style.transform=t;
   }
