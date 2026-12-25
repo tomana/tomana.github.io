@@ -61,9 +61,9 @@
   .wk{position:relative;display:block;min-height:100vh;min-height:100lvh;padding:0 20px;}
   .wk[data-work="cove"]::after,.wk[data-work="stargate"]::after{display:none;}
   /* Obelisken opens on its video alone: two thirds of a screen of it before the tower and the title come up (12-25:
-     "lag rom over modellen så videoen kan vises før modellen kommer, ca 2/3 av den nåværende høyden"). The tower is
-     drawn --lead further down (rigScroll reads it off the title's margin); its ↓ is at the screen's foot, after the tower:
-     on the lead-in the tower's top peeks where a ↓ would be. */
+     "lag rom over modellen så videoen kan vises før modellen kommer, ca 2/3 av den nåværende høyden"). The model is
+     drawn --lead further down (rigScroll reads it off the title's margin); its ↓ is at the screen's foot, after the
+     model: on the lead-in the model's top peeks where a ↓ would be. */
   .wk[data-work="obelisken"]{--lead:66.667vh;--lead:66.667lvh;min-height:166.667vh;min-height:calc(100lvh + var(--lead));}
   .wk[data-work="obelisken"] .wk-body,.wk[data-work="obelisken"] .wk-next{margin-top:var(--lead);}
   .wk[data-work="obelisken"]::after{height:75vh;height:75lvh;}   /* The Cove as before, and Stargate: the video alone, no title, no dark (12-09) */
@@ -264,172 +264,60 @@
    'home','navworks','navcv'].forEach(function(k){ EL[k]=document.getElementById('obx-'+k); });
 
   var DPR=Math.min(window.devicePixelRatio||1, 2);
-  var A = { faces:[], octx:null, oh:0 };
+  var A = { octx:null, oh:0 };
   // page: only 'work' (the front page since 12-09: "remove the splash screen now, and go directly to work"); CV is its last
   // screen, and Contact is gone, the address under the CV (12-09: "Ta vekk contact")
   var S = { page:null, mailSet:false, _routing:false };
 
-  // ================= geometry: the rig =================
-  function norm(a,b,c){var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
-    var nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;var l=Math.hypot(nx,ny,nz)||1;return [nx/l,ny/l,nz/l];}
+  // ================= the cage =================
+  // The Obelisken screen's model since 12-25: the cage on a thin standard tripod, not the tower (operator: "update the
+  // model to be the new obelisken cage that 3d modelling has made for mounting on a tripod, not the museum piece", "Jeg
+  // vil ha det på en tynn standard tripod", "Reduce the detail a bit", "Roter projektoren, og jeg mangler det ytre buret
+  // på den", "Roter ca 30 grader"). It is 3d_modelling's 1557 frame (cove_box/upright/peli, frame.py: cheeks, bars,
+  // upper arches) with the wheel-110 cage, the X300G and the Bolt tilted 30 down, on a made-up tripod (a plate under the
+  // bars), drawn
+  // offline as the tower was drawn here (flat grey faces, ambient + key + rim, thin white lines; outline and faces
+  // smoothed, short lines dropped) into a grey + alpha image: ~/.cache/tomnaerland/cage/render_cage.py (the arguments
+  // are in its folder's README). Still, like the tower.
+  var CAGE={big:new Image(), small:new Image()};
+  CAGE.big.src='bg/cage-1100.webp?v=4'; CAGE.small.src='bg/cage-560.webp?v=4';
+  [CAGE.big,CAGE.small].forEach(function(im){ im.onload=function(){ if(S.page==='work') renderOverlay(); }; });
+  function cageImg(h){ var im=(h>640 && CAGE.big.naturalWidth) ? CAGE.big : CAGE.small; return im.naturalWidth ? im : (CAGE.big.naturalWidth ? CAGE.big : null); }
 
-  function buildScene(){
-    var faces=[];
-    var Acol={ frame:[0.094,0.092,0.088], post:[0.083,0.081,0.078], pyr:[0.046,0.045,0.043],
-      plinth:[0.075,0.073,0.070], device:[0.050,0.049,0.048], mesh:[0.038,0.037,0.036],
-      cable:[0.046,0.045,0.044], lensrim:[0.150,0.149,0.147] };
-    function pushQuad(a,b,c,d,al){faces.push({v:[a,b,c,d],n:norm(a,b,c),al:al});}
-    function pushTri(a,b,c,al){faces.push({v:[a,b,c],n:norm(a,b,c),al:al});}
-    function box(cx,cy,cz,hx,hy,hz,al){
-      var x0=cx-hx,x1=cx+hx,y0=cy-hy,y1=cy+hy,z0=cz-hz,z1=cz+hz,p=function(x,y,z){return [x,y,z];};
-      pushQuad(p(x1,y0,z0),p(x1,y0,z1),p(x1,y1,z1),p(x1,y1,z0),al);
-      pushQuad(p(x0,y0,z1),p(x0,y0,z0),p(x0,y1,z0),p(x0,y1,z1),al);
-      pushQuad(p(x0,y1,z0),p(x1,y1,z0),p(x1,y1,z1),p(x0,y1,z1),al);
-      pushQuad(p(x0,y0,z1),p(x1,y0,z1),p(x1,y0,z0),p(x0,y0,z0),al);
-      pushQuad(p(x0,y0,z1),p(x0,y1,z1),p(x1,y1,z1),p(x1,y0,z1),al);
-      pushQuad(p(x1,y0,z0),p(x1,y1,z0),p(x0,y1,z0),p(x0,y0,z0),al);
-    }
-    function ring(yc,half,beam,al){
-      box(0,yc,half,half,beam,beam,al); box(0,yc,-half,half,beam,beam,al);
-      box(half,yc,0,beam,beam,half,al); box(-half,yc,0,beam,beam,half,al);
-    }
-    function rod(a,b,r,al){
-      var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];var dl=Math.hypot(dx,dy,dz)||1;dx/=dl;dy/=dl;dz/=dl;
-      var ux=0,uy=1,uz=0; if(Math.abs(dy)>0.95){ux=1;uy=0;}
-      var s1x=dy*uz-dz*uy,s1y=dz*ux-dx*uz,s1z=dx*uy-dy*ux;var l1=Math.hypot(s1x,s1y,s1z)||1;s1x/=l1;s1y/=l1;s1z/=l1;
-      var s2x=dy*s1z-dz*s1y,s2y=dz*s1x-dx*s1z,s2z=dx*s1y-dy*s1x;
-      function cor(p,a1,a2){return [p[0]+s1x*a1+s2x*a2,p[1]+s1y*a1+s2y*a2,p[2]+s1z*a1+s2z*a2];}
-      var A0=cor(a,-r,-r),A1=cor(a,r,-r),A2=cor(a,r,r),A3=cor(a,-r,r);
-      var B0=cor(b,-r,-r),B1=cor(b,r,-r),B2=cor(b,r,r),B3=cor(b,-r,r);
-      pushQuad(A0,A1,B1,B0,al); pushQuad(A1,A2,B2,B1,al); pushQuad(A2,A3,B3,B2,al); pushQuad(A3,A0,B0,B3,al);
-    }
-    var HALF=0.46,BEAM=0.045,POST=0.05,TOWER_Y0=0.92,TOWER_Y1=6.35;
-    var HALF_TOP=HALF-(TOWER_Y1-TOWER_Y0)*Math.tan(1.15*Math.PI/180);
-    function halfAt(y){return HALF + (HALF_TOP-HALF)*Math.max(0,Math.min(1,(y-TOWER_Y0)/(TOWER_Y1-TOWER_Y0)));}
-    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){var sx=s[0],sz=s[1];
-      rod([sx*HALF,TOWER_Y0,sz*HALF],[sx*HALF_TOP,TOWER_Y1,sz*HALF_TOP],POST,Acol.post);});
-    (function(){
-      var by=TOWER_Y0+0.04, OUT=0.52, EH=HALF+OUT;
-      box(0,by, HALF, EH,BEAM,BEAM,Acol.frame);
-      box(0,by,-HALF, EH,BEAM,BEAM,Acol.frame);
-      box( HALF,by,0, BEAM,BEAM,EH,Acol.frame);
-      box(-HALF,by,0, BEAM,BEAM,EH,Acol.frame);
-    })();
-    ring(2.85,halfAt(2.85),BEAM*0.85,Acol.frame);
-    ring(4.35,halfAt(4.35),BEAM,Acol.frame);
-    ring(5.95,halfAt(5.95),BEAM,Acol.frame);
-    ring(TOWER_Y1,HALF_TOP,BEAM,Acol.frame);
-    rod([0,4.35,halfAt(4.35)],[0,5.95,halfAt(5.95)],0.035,Acol.frame);
-    (function(){
-      var h=HALF_TOP+BEAM,baseY=TOWER_Y1+BEAM,ph=h*2*0.636,apex=[0,baseY+ph,0];
-      var c=[[-h,baseY,-h],[h,baseY,-h],[h,baseY,h],[-h,baseY,h]];
-      pushTri(c[3],c[2],apex,Acol.pyr); pushTri(c[1],c[0],apex,Acol.pyr);
-      pushTri(c[2],c[1],apex,Acol.pyr); pushTri(c[0],c[3],apex,Acol.pyr);
-    })();
-    box(0,5.62,0.18,0.22,0.05,0.07,Acol.device);
-    box(0,5.50,0.18,0.05,0.07,0.04,Acol.device);
-    box(-0.05,5.62,0.255,0.045,0.045,0.02,Acol.lensrim);
-    box(0.11,5.63,0.255,0.05,0.03,0.018,Acol.frame);
-    box(-0.04,5.02,0.16,0.21,0.17,0.16,Acol.device);
-    box(-0.10,5.02,0.33,0.085,0.085,0.02,Acol.lensrim);
-    box(-0.10,5.02,0.355,0.055,0.055,0.012,Acol.device);
-    box(0.30,5.05,0.06,0.10,0.26,0.20,Acol.mesh);
-    for(var i=0;i<4;i++){var oxx=(i-1.5)*0.028, LX=-0.33;
-      box(oxx*0.4+LX,4.05,0.05,0.02,0.30,0.02,Acol.cable);
-      box(oxx+LX,3.35,0.06,0.02,0.42,0.02,Acol.cable);
-      box(oxx*1.4+LX,2.75,0.05,0.02,0.30,0.02,Acol.cable);
-      box(oxx*1.6+LX,2.28,0.05,0.02,0.24,0.02,Acol.cable);
-    }
-    box(-0.33,3.2,0.05,0.10,0.05,0.05,Acol.device);
-    box(-0.02,1.55,0.04,0.27,0.55,0.27,Acol.mesh);
-    box(-0.02,1.55,0.32,0.24,0.50,0.012,Acol.device);
-    return faces;
-  }
-
-  // ================= view + overlay =================
-  function makeView(cam,W,H){
-    var cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cx=Math.cos(cam.pitch),sx=Math.sin(cam.pitch);
-    var focal=(H/2)/Math.tan(cam.fovy/2);
-    var ox=cam.ox!==undefined?cam.ox:W*0.5, oy=cam.oy!==undefined?cam.oy:H*(cam.oyFrac!==undefined?cam.oyFrac:0.47);
-    function rot(p){var x=p[0],y=p[1]-cam.yCenter,z=p[2];
-      var x1=cy*x-sy*z,z1=sy*x+cy*z; var y1=cx*y+sx*z1,z2=-sx*y+cx*z1; return [x1,y1,z2-cam.camDist];}
-    function rl(p){var x=p[0],y=p[1],z=p[2]; var x1=cy*x-sy*z,z1=sy*x+cy*z; var y1=cx*y+sx*z1,z2=-sx*y+cx*z1; return [x1,y1,z2];}
-    function proj(c){var f=focal/Math.max(0.05,-c[2]); return [ox+c[0]*f,oy-c[1]*f];}
-    return {rot:rot,rl:rl,proj:proj};
-  }
-
-  // ---- Work page: the rig, turning slowly, blended as a negative over the video ----
-  // Parked in the top-right corner. The rig's on-screen height is H/dist only (independent of
-  // width), so dist sets it as a fraction of page height; inset and top are fractions of HEIGHT
-  // too, which keeps the corner margins proportional to the rig itself on any viewport.
-  // swing = half the sweep in radians (0.16 rad ~ 9 deg, so an 18-deg oscillation); rate sets its period.
-  // gutter matches the nav's 20px, so the rig hugs the top-right corner the way the menu hugs the
-  // top-left and keeps that gutter at every window size. halfW/halfH are the rig's own on-screen
-  // half-extents as fractions of page height (halfW allows for the widest point of the sway).
-  // tone: the rig is drawn in greys, not white. Over the near-black right side of the frame the
-  // difference blend passes the fill through almost unchanged, so these ARE the on-screen values -
-  // ambient is the unlit face, key the lit one, rim the grazing highlight, edge the wireframe line.
-  // The graphic is STILL - the video behind it carries all the movement the page needs. Nothing
-  // here depends on time, so the canvas is painted on demand rather than every frame.
-  var OV = { dist:31.7, gutter:20, drop:30, halfW:0.065, halfH:0.1672,
-             ambient:0.36, key:0.42, rim:0.25, edge:0.38, converge:0.25 };
+  // ---- Work page: the cage, blended as a negative over the video, over a dark bloom ----
+  // Centred and half the screen tall, as the tower was, its feet as far above the title as the tower's were (the picker
+  // panel keeps the same gap, see fit()); the dark bloom the tower's shape too.
   function renderOverlay(){
     var cv=EL.workcanvas, ctx=A.octx; if(!cv||!ctx) return;
     var W=cv.width,H=A.oh||cv.height; ctx.clearRect(0,0,W,cv.height);   // placed in the screen's height, drawn on past it
-    // The tower alone, in the middle of the Obelisken screen, half the screen tall, over a dark bloom
-    // (#obx-workbloom); no cones, no words (operator, 10-26: "Put the obelisken graphic in the center, with a dark
-    // bloom behind it, no words").
+    var bc=EL.workbloom, bx=bc && bc.getContext('2d'); if(bx) bx.clearRect(0,0,W,bc.height);
     var short=(H/DPR)<560 && W>H*1.25;   // a phone on its side: smaller and higher, clear of the title at 66 %
-    var rigX=W*0.5, rigY=H*(short ? 0.33 : 0.42);
-    var cam={yaw:-0.50, pitch:0.085, yCenter:3.95,
-             camDist:OV.dist*(short ? 0.8 : 0.67), fovy:0.55, ox:rigX, oy:rigY};
-    var V=makeView(cam,W,H);
-    var lw=[-0.35,0.92,0.42]; var ll=Math.hypot(lw[0],lw[1],lw[2]); var L=V.rl([lw[0]/ll,lw[1]/ll,lw[2]/ll]);
-    var faces=A.faces, draw=[];
-    for(var i=0;i<faces.length;i++){
-      var f=faces[i], n=V.rl(f.n), cvp=f.v.map(V.rot);
-      var cz=0,ccx=0,ccy=0,ccz=0;
-      for(var k=0;k<cvp.length;k++){ cz+=cvp[k][2]; ccx+=cvp[k][0]; ccy+=cvp[k][1]; ccz+=cvp[k][2]; }
-      var m=cvp.length; cz/=m; ccx/=m; ccy/=m; ccz/=m;
-      var tl=Math.hypot(ccx,ccy,ccz)||1; var facing=-(n[0]*ccx+n[1]*ccy+n[2]*ccz)/tl;
-      if(facing<=0.02) continue;
-      var diff=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
-      var fres=Math.pow(1-Math.min(1,facing),3);
-      var v=Math.min(1,OV.ambient+OV.key*diff+OV.rim*fres);
-      draw.push({cz:cz,fi:i,s:cvp.map(V.proj),v:v});
-    }
-    draw.sort(function(a,b){var d=a.cz-b.cz; return Math.abs(d)>1e-4?d:a.fi-b.fi;});
-    for(var d=0;d<draw.length;d++){
-      var dd=draw[d], s=dd.s; ctx.beginPath(); ctx.moveTo(s[0][0],s[0][1]);
-      for(var si=1;si<s.length;si++) ctx.lineTo(s[si][0],s[si][1]); ctx.closePath();
-      var g=Math.round(dd.v*255); ctx.fillStyle='rgb('+g+','+g+','+g+')'; ctx.fill();
-      ctx.lineWidth=Math.max(0.6,DPR*0.6); ctx.strokeStyle='rgba(255,255,255,'+OV.edge+')'; ctx.stroke();
-    }
-    // The dark bloom round the tower, with the tower's own shape cut out of it: the bloom darkens the video around
+    var im0=CAGE.big.naturalWidth ? CAGE.big : CAGE.small; if(!im0.naturalWidth) return;
+    var ar=im0.naturalWidth/im0.naturalHeight;
+    var h=short ? H*0.46 : Math.min(H*0.5, W*0.78/ar), w=h*ar, im=cageImg(h);
+    var x=(W-w)/2, y=H*(short ? 0.547 : 0.681)-h, cx=x+w/2, cy=y+h/2;
+    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+    ctx.drawImage(im,x,y,w,h);
+    // The dark bloom round the model, with the model's own shape cut out of it: the bloom darkens the video around
     // the figure, the figure itself shows the video at full strength in its negative (operator, 10-26: "make it so
     // that the dark bloom is not under the negative figure itself"). The frame's gaps keep the dark.
-    var bc=EL.workbloom, bx=bc && bc.getContext('2d');
     if(bx){
-      bx.clearRect(0,0,W,bc.height);
-      var rx=H*(short ? 0.26 : 0.34), ry=H*(short ? 0.34 : 0.44);
-      bx.save(); bx.translate(rigX,rigY); bx.scale(rx/ry,1);
+      var ry=h*0.88, rx=h*0.68;
+      bx.save(); bx.translate(cx,cy); bx.scale(rx/ry,1);
       var bg=bx.createRadialGradient(0,0,0,0,0,ry);
       bg.addColorStop(0,'rgba(0,0,0,.88)'); bg.addColorStop(.42,'rgba(0,0,0,.62)'); bg.addColorStop(1,'rgba(0,0,0,0)');
       bx.fillStyle=bg; bx.fillRect(-ry*2,-ry*2,ry*4,ry*4); bx.restore();
-      // and a slight light bloom hugging the tower, on the dark (operator, 10-26: "Try a slight light bloom ... in
-      // addition to the black"): the tower's outline filled faintly white with a wide white shadow, as one path so the
-      // shadows don't stack; the tower itself is cut out below, so only the glow round it stays
-      var tp=new Path2D();
-      for(var b1=0;b1<draw.length;b1++){ var sa=draw[b1].s; tp.moveTo(sa[0][0],sa[0][1]); for(var sk=1;sk<sa.length;sk++) tp.lineTo(sa[sk][0],sa[sk][1]); tp.closePath(); }
-      bx.save(); bx.fillStyle='rgba(255,255,255,.5)';
-      bx.shadowColor='rgba(255,255,255,.85)'; bx.shadowBlur=18*DPR; bx.fill(tp);
-      bx.shadowColor='rgba(255,255,255,.4)'; bx.shadowBlur=48*DPR; bx.fill(tp);
-      bx.shadowColor='rgba(255,255,255,.22)'; bx.shadowBlur=110*DPR; bx.fill(tp); bx.restore();
-      bx.globalCompositeOperation='destination-out'; bx.fillStyle='#000'; bx.strokeStyle='#000'; bx.lineWidth=Math.max(1,DPR);
-      for(var b2=0;b2<draw.length;b2++){
-        var sb=draw[b2].s; bx.beginPath(); bx.moveTo(sb[0][0],sb[0][1]);
-        for(var sj=1;sj<sb.length;sj++) bx.lineTo(sb[sj][0],sb[sj][1]); bx.closePath(); bx.fill(); bx.stroke();
-      }
+      // and a slight light bloom hugging it, on the dark (operator, 10-26: "Try a slight light bloom ... in addition
+      // to the black"): its silhouette faintly white with a wide white shadow; the model itself is cut out below, so
+      // only the glow round it stays
+      var sil=document.createElement('canvas'); sil.width=Math.ceil(w); sil.height=Math.ceil(h);
+      var sx=sil.getContext('2d'); sx.drawImage(im,0,0,sil.width,sil.height);
+      sx.globalCompositeOperation='source-in'; sx.fillStyle='#fff'; sx.fillRect(0,0,sil.width,sil.height);
+      bx.save(); bx.globalAlpha=0.5;
+      bx.shadowColor='rgba(255,255,255,.85)'; bx.shadowBlur=18*DPR; bx.drawImage(sil,x,y,w,h);
+      bx.shadowColor='rgba(255,255,255,.4)'; bx.shadowBlur=48*DPR; bx.drawImage(sil,x,y,w,h);
+      bx.shadowColor='rgba(255,255,255,.22)'; bx.shadowBlur=110*DPR; bx.drawImage(sil,x,y,w,h); bx.restore();
+      bx.globalCompositeOperation='destination-out'; bx.drawImage(im,x,y,w,h);
       bx.globalCompositeOperation='source-over';
     }
   }
@@ -603,7 +491,6 @@
   }
 
   // ---- boot ----
-  A.faces = buildScene();
   A.octx = EL.workcanvas ? EL.workcanvas.getContext('2d') : null;
   resize();
   window.addEventListener('resize', resize);
